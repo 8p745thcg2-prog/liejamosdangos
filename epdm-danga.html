@@ -21,7 +21,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css?v=20270101">
-  <link rel="stylesheet" href="css/modern.css?v=20270101">
+  <link rel="stylesheet" href="css/modern.css?v=20270104">
   <link rel="icon" type="image/png" href="assets/logo.png">
 </head>
 <body>
@@ -38,11 +38,38 @@
       </a>
 
       <nav class="main-nav" aria-label="Pagrindinė navigacija">
-        <a href="epdm-danga.html" class="is-active">Apsauginės dangos</a>
-        <a href="sporto-dangos.html">Sportinės dangos</a>
-        <a href="zaidimu-iranga.html">Žaidimų įranga</a>
+        <div class="nav-dropdown">
+          <a href="epdm-danga.html" class="is-active" aria-haspopup="true">Apsauginės dangos <span class="nav-caret" aria-hidden="true">▾</span></a>
+          <div class="nav-dropdown-menu" role="menu">
+            <a href="epdm-danga.html" role="menuitem"><strong>Apie EPDM / SBR dangą</strong><span>Savybės ir privalumai</span></a>
+            <a href="epdm-danga.html#storiai" role="menuitem"><strong>Storio parinkiklis (HIC)</strong><span>Pagal įrenginio aukštį</span></a>
+            <a href="epdm-danga.html#spalvos" role="menuitem"><strong>Spalvų ir raštų derintuvas</strong><span>6 spalvos ir 8 raštai</span></a>
+            <a href="epdm-danga.html#prieziura" role="menuitem"><strong>Priežiūra ir remontas</strong><span>Valymas, žiema, lopai</span></a>
+          </div>
+        </div>
+        <div class="nav-dropdown">
+          <a href="sporto-dangos.html" aria-haspopup="true">Sportinės dangos <span class="nav-caret" aria-hidden="true">▾</span></a>
+          <div class="nav-dropdown-menu" role="menu">
+            <a href="sporto-dangos.html" role="menuitem"><strong>Sporto dangų palyginimas</strong><span>EPDM, purškiama, PUR, akrilinė</span></a>
+            <a href="sporto-dangos.html#sporto-dangos" role="menuitem"><strong>Parinkiklis pagal sporto šaką</strong><span>Krepšinis, tenisas, futbolas</span></a>
+          </div>
+        </div>
+        <div class="nav-dropdown">
+          <a href="zaidimu-iranga.html" aria-haspopup="true">Žaidimų įranga <span class="nav-caret" aria-hidden="true">▾</span></a>
+          <div class="nav-dropdown-menu" role="menu">
+            <a href="zaidimu-iranga.html" role="menuitem"><strong>Įrangos kategorijos</strong><span>Bokšteliai, sūpynės, laipynės</span></a>
+            <a href="zaidimu-iranga.html#parinkimas" role="menuitem"><strong>Pagal amžių ir medžiagas</strong><span>1–3, 3–7, 6–12 m. gidas</span></a>
+          </div>
+        </div>
         <a href="projekto-parengimas.html">Projektas pirkimams</a>
-        <a href="ugdymo-istaigoms.html">Ugdymo įstaigoms</a>
+        <div class="nav-dropdown">
+          <a href="ugdymo-istaigoms.html" aria-haspopup="true">Ugdymo įstaigoms <span class="nav-caret" aria-hidden="true">▾</span></a>
+          <div class="nav-dropdown-menu nav-dropdown-menu--right" role="menu">
+            <a href="ugdymo-istaigoms.html" role="menuitem"><strong>HN 131:2023 reikalavimai</strong><span>Atstumai ir patikros</span></a>
+            <a href="ugdymo-istaigoms.html#pagrindas" role="menuitem"><strong>Pagrindo paruošimo gidas</strong><span>Asfaltas, betonas, skalda</span></a>
+            <a href="ugdymo-istaigoms.html#kontrolinis-sarasas" role="menuitem"><strong>Pirkimo kontrolinis sąrašas</strong><span>8 žingsnių patikra</span></a>
+          </div>
+        </div>
       </nav>
 
       <div class="header-actions">
@@ -58,14 +85,28 @@
     </div>
 
     <div class="mobile-menu" id="mobileMenu">
-      <a href="index.html">Pradinis</a>
-      <a href="epdm-danga.html">Apsauginės dangos (EPDM / SBR)</a>
-      <a href="sporto-dangos.html">Sportinės dangos</a>
-      <a href="zaidimu-iranga.html">Žaidimų aikštelių įranga</a>
-      <a href="projekto-parengimas.html">Projektas pirkimams</a>
-      <a href="index.html#skaiciuokle">Skaičiuoklė</a>
-      <a href="ugdymo-istaigoms.html">Ugdymo įstaigoms</a>
-      <a href="index.html#uzklausa" class="btn btn--primary" style="margin-top: 6px;">Gauti sąmatą</a>
+      <div class="mobile-menu-group">
+        <span class="mobile-menu-label">Greitieji įrankiai</span>
+        <div class="mobile-menu-tools">
+          <a href="index.html#skaiciuokle">Skaičiuoklė</a>
+          <a href="epdm-danga.html#storiai">HIC storis</a>
+          <a href="epdm-danga.html#spalvos">Spalvų derintuvas</a>
+          <a href="sporto-dangos.html#sporto-dangos">Sporto vedlys</a>
+          <a href="projekto-parengimas.html">Specifikacija</a>
+          <a href="ugdymo-istaigoms.html#kontrolinis-sarasas">Pirkimo sąrašas</a>
+        </div>
+      </div>
+      <div class="mobile-menu-group">
+        <span class="mobile-menu-label">Puslapiai</span>
+        <a href="index.html">Pradinis</a>
+        <a href="epdm-danga.html">Apsauginės dangos (EPDM / SBR)</a>
+        <a href="sporto-dangos.html">Sportinės dangos</a>
+        <a href="zaidimu-iranga.html">Žaidimų aikštelių įranga</a>
+        <a href="projekto-parengimas.html">Projektas pirkimams</a>
+        <a href="ugdymo-istaigoms.html">Ugdymo įstaigoms</a>
+        <a href="epdm-danga.html#prieziura">Priežiūra ir remontas</a>
+      </div>
+      <a href="index.html#uzklausa" class="btn btn--primary" style="margin-top: 8px;">Gauti sąmatą</a>
     </div>
   </header>
 
@@ -588,7 +629,7 @@
     </div>
   </footer>
 
-  <script src="js/main.js?v=20270101"></script>
+  <script src="js/main.js?v=20270104"></script>
   <script src="js/epdm-tools.js?v=20270101"></script>
 </body>
 </html>

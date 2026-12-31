@@ -19,6 +19,15 @@ document.addEventListener("DOMContentLoaded", () => {
         navToggle.setAttribute("aria-expanded", "false");
       });
     });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        mobileMenu.classList.remove("is-open");
+        navToggle.setAttribute("aria-expanded", "false");
+        document.querySelectorAll(".nav-dropdown.is-open").forEach((d) => d.classList.remove("is-open"));
+        if (document.activeElement) document.activeElement.blur();
+      }
+    });
   }
 
   // 2. Paprasta preliminari skaičiuoklė
