@@ -20,8 +20,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css">
-  <link rel="stylesheet" href="css/modern.css">
+  <link rel="stylesheet" href="css/styles.css?v=20270101">
+  <link rel="stylesheet" href="css/modern.css?v=20270101">
   <link rel="icon" type="image/png" href="assets/logo.png">
 </head>
 <body>
@@ -239,64 +239,75 @@
           <div class="color-combiner" id="colorCombiner">
             <div class="cc-stage-wrap">
               <div class="cc-stage" id="ccStage" role="img" aria-label="Pasirinkto EPDM spalvų derinio ir rašto vizualizacija">
-                <svg class="cc-svg" id="ccSvg" viewBox="0 0 1000 562" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+                <svg class="cc-svg" id="ccSvg" viewBox="0 0 1000 562" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
                   <defs>
-                    <pattern id="epdmPrimaryPat" patternUnits="userSpaceOnUse" width="140" height="140">
-                      <image id="epdmPrimaryImg" href="assets/swatches/epdm-green.jpg" x="0" y="0" width="140" height="140" preserveAspectRatio="xMidYMid slice" />
+                    <pattern id="pat-green" patternUnits="userSpaceOnUse" width="140" height="140">
+                      <image href="assets/swatches/epdm-green.jpg" x="0" y="0" width="140" height="140" preserveAspectRatio="xMidYMid slice" />
                     </pattern>
-                    <pattern id="epdmAccentPat" patternUnits="userSpaceOnUse" width="140" height="140">
-                      <image id="epdmAccentImg" href="assets/swatches/epdm-terracotta.jpg" x="0" y="0" width="140" height="140" preserveAspectRatio="xMidYMid slice" />
+                    <pattern id="pat-burgundy" patternUnits="userSpaceOnUse" width="140" height="140">
+                      <image href="assets/swatches/epdm-burgundy.jpg" x="0" y="0" width="140" height="140" preserveAspectRatio="xMidYMid slice" />
+                    </pattern>
+                    <pattern id="pat-charcoal" patternUnits="userSpaceOnUse" width="140" height="140">
+                      <image href="assets/swatches/epdm-charcoal.jpg" x="0" y="0" width="140" height="140" preserveAspectRatio="xMidYMid slice" />
+                    </pattern>
+                    <pattern id="pat-terracotta" patternUnits="userSpaceOnUse" width="140" height="140">
+                      <image href="assets/swatches/epdm-terracotta.jpg" x="0" y="0" width="140" height="140" preserveAspectRatio="xMidYMid slice" />
+                    </pattern>
+                    <pattern id="pat-sand" patternUnits="userSpaceOnUse" width="140" height="140">
+                      <image href="assets/swatches/epdm-sand.jpg" x="0" y="0" width="140" height="140" preserveAspectRatio="xMidYMid slice" />
+                    </pattern>
+                    <pattern id="pat-blue" patternUnits="userSpaceOnUse" width="140" height="140">
+                      <image href="assets/swatches/epdm-blue.jpg" x="0" y="0" width="140" height="140" preserveAspectRatio="xMidYMid slice" />
                     </pattern>
                   </defs>
 
                   <!-- Pagrindinė spalva -->
-                  <rect x="0" y="0" width="1000" height="562" fill="url(#epdmPrimaryPat)" />
+                  <rect id="ccPrimaryRect" x="0" y="0" width="1000" height="562" fill="url(#pat-green)" />
 
-                  <!-- Raštai (rodomas vienas aktyvus <g>) -->
+                  <!-- Raštai (rodomas tik vienas aktyvus <g>) -->
                   <g class="cc-pat-group is-active" data-pat="single"></g>
 
-                  <g class="cc-pat-group" data-pat="waves">
-                    <path d="M 0 365 C 210 270, 340 445, 560 355 C 760 275, 860 390, 1000 325 L 1000 562 L 0 562 Z" fill="url(#epdmAccentPat)" />
-                    <path d="M 0 110 C 180 185, 360 30, 590 120 C 770 190, 880 85, 1000 130 L 1000 0 L 0 0 Z" fill="url(#epdmAccentPat)" />
+                  <g class="cc-pat-group" data-pat="waves" style="display: none;">
+                    <path class="cc-accent-fill" d="M 0 365 C 210 270, 340 445, 560 355 C 760 275, 860 390, 1000 325 L 1000 562 L 0 562 Z" fill="url(#pat-terracotta)" />
+                    <path class="cc-accent-fill" d="M 0 110 C 180 185, 360 30, 590 120 C 770 190, 880 85, 1000 130 L 1000 0 L 0 0 Z" fill="url(#pat-terracotta)" />
                   </g>
 
-                  <g class="cc-pat-group" data-pat="zones">
-                    <path d="M 540 0 C 440 165, 600 365, 470 562 L 1000 562 L 1000 0 Z" fill="url(#epdmAccentPat)" />
+                  <g class="cc-pat-group" data-pat="zones" style="display: none;">
+                    <path class="cc-accent-fill" d="M 540 0 C 440 165, 600 365, 470 562 L 1000 562 L 1000 0 Z" fill="url(#pat-terracotta)" />
                   </g>
 
-                  <g class="cc-pat-group" data-pat="border">
-                    <path fill-rule="evenodd" d="M 0 0 H 1000 V 562 H 0 Z M 78 68 H 922 V 494 H 78 Z" fill="url(#epdmAccentPat)" />
+                  <g class="cc-pat-group" data-pat="border" style="display: none;">
+                    <path class="cc-accent-fill" fill-rule="evenodd" d="M 0 0 H 1000 V 562 H 0 Z M 78 68 H 922 V 494 H 78 Z" fill="url(#pat-terracotta)" />
                     <rect x="78" y="68" width="844" height="426" fill="none" stroke="rgba(255,255,255,0.38)" stroke-width="3" />
                   </g>
 
-                  <g class="cc-pat-group" data-pat="circles">
-                    <circle cx="215" cy="195" r="108" fill="url(#epdmAccentPat)" stroke="rgba(255,255,255,0.35)" stroke-width="4" />
-                    <circle cx="515" cy="365" r="82" fill="url(#epdmAccentPat)" stroke="rgba(255,255,255,0.35)" stroke-width="4" />
-                    <circle cx="775" cy="190" r="126" fill="url(#epdmAccentPat)" stroke="rgba(255,255,255,0.35)" stroke-width="4" />
-                    <circle cx="270" cy="435" r="54" fill="url(#epdmAccentPat)" stroke="rgba(255,255,255,0.35)" stroke-width="3" />
+                  <g class="cc-pat-group" data-pat="circles" style="display: none;">
+                    <circle class="cc-accent-fill" cx="215" cy="195" r="108" fill="url(#pat-terracotta)" stroke="rgba(255,255,255,0.35)" stroke-width="4" />
+                    <circle class="cc-accent-fill" cx="515" cy="365" r="82" fill="url(#pat-terracotta)" stroke="rgba(255,255,255,0.35)" stroke-width="4" />
+                    <circle class="cc-accent-fill" cx="775" cy="190" r="126" fill="url(#pat-terracotta)" stroke="rgba(255,255,255,0.35)" stroke-width="4" />
+                    <circle class="cc-accent-fill" cx="270" cy="435" r="54" fill="url(#pat-terracotta)" stroke="rgba(255,255,255,0.35)" stroke-width="3" />
                   </g>
 
-                  <g class="cc-pat-group" data-pat="path">
-                    <path d="M -20 430 C 170 250, 320 490, 520 300 C 690 140, 840 310, 1020 155" fill="none" stroke="url(#epdmAccentPat)" stroke-width="118" stroke-linecap="round" />
+                  <g class="cc-pat-group" data-pat="path" style="display: none;">
                     <path d="M -20 430 C 170 250, 320 490, 520 300 C 690 140, 840 310, 1020 155" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="124" stroke-linecap="round" />
-                    <path d="M -20 430 C 170 250, 320 490, 520 300 C 690 140, 840 310, 1020 155" fill="none" stroke="url(#epdmAccentPat)" stroke-width="112" stroke-linecap="round" />
+                    <path class="cc-accent-stroke" d="M -20 430 C 170 250, 320 490, 520 300 C 690 140, 840 310, 1020 155" fill="none" stroke="url(#pat-terracotta)" stroke-width="112" stroke-linecap="round" />
                   </g>
 
-                  <g class="cc-pat-group" data-pat="islands">
-                    <rect x="70" y="75" width="380" height="190" rx="44" fill="url(#epdmAccentPat)" stroke="rgba(255,255,255,0.32)" stroke-width="3" />
-                    <rect x="520" y="295" width="410" height="195" rx="44" fill="url(#epdmAccentPat)" stroke="rgba(255,255,255,0.32)" stroke-width="3" />
-                    <rect x="560" y="88" width="210" height="145" rx="34" fill="url(#epdmAccentPat)" stroke="rgba(255,255,255,0.32)" stroke-width="3" />
+                  <g class="cc-pat-group" data-pat="islands" style="display: none;">
+                    <rect class="cc-accent-fill" x="70" y="75" width="380" height="190" rx="44" fill="url(#pat-terracotta)" stroke="rgba(255,255,255,0.32)" stroke-width="3" />
+                    <rect class="cc-accent-fill" x="520" y="295" width="410" height="195" rx="44" fill="url(#pat-terracotta)" stroke="rgba(255,255,255,0.32)" stroke-width="3" />
+                    <rect class="cc-accent-fill" x="560" y="88" width="210" height="145" rx="34" fill="url(#pat-terracotta)" stroke="rgba(255,255,255,0.32)" stroke-width="3" />
                   </g>
 
-                  <g class="cc-pat-group" data-pat="hopscotch">
-                    <rect x="195" y="236" width="84" height="84" rx="14" fill="url(#epdmAccentPat)" stroke="rgba(255,255,255,0.45)" stroke-width="3" />
-                    <rect x="291" y="236" width="84" height="84" rx="14" fill="url(#epdmAccentPat)" stroke="rgba(255,255,255,0.45)" stroke-width="3" />
-                    <rect x="387" y="186" width="84" height="84" rx="14" fill="url(#epdmAccentPat)" stroke="rgba(255,255,255,0.45)" stroke-width="3" />
-                    <rect x="387" y="286" width="84" height="84" rx="14" fill="url(#epdmAccentPat)" stroke="rgba(255,255,255,0.45)" stroke-width="3" />
-                    <rect x="483" y="236" width="84" height="84" rx="14" fill="url(#epdmAccentPat)" stroke="rgba(255,255,255,0.45)" stroke-width="3" />
-                    <rect x="579" y="186" width="84" height="84" rx="14" fill="url(#epdmAccentPat)" stroke="rgba(255,255,255,0.45)" stroke-width="3" />
-                    <rect x="579" y="286" width="84" height="84" rx="14" fill="url(#epdmAccentPat)" stroke="rgba(255,255,255,0.45)" stroke-width="3" />
-                    <circle cx="745" cy="278" r="56" fill="url(#epdmAccentPat)" stroke="rgba(255,255,255,0.45)" stroke-width="3" />
+                  <g class="cc-pat-group" data-pat="hopscotch" style="display: none;">
+                    <rect class="cc-accent-fill" x="195" y="236" width="84" height="84" rx="14" fill="url(#pat-terracotta)" stroke="rgba(255,255,255,0.45)" stroke-width="3" />
+                    <rect class="cc-accent-fill" x="291" y="236" width="84" height="84" rx="14" fill="url(#pat-terracotta)" stroke="rgba(255,255,255,0.45)" stroke-width="3" />
+                    <rect class="cc-accent-fill" x="387" y="186" width="84" height="84" rx="14" fill="url(#pat-terracotta)" stroke="rgba(255,255,255,0.45)" stroke-width="3" />
+                    <rect class="cc-accent-fill" x="387" y="286" width="84" height="84" rx="14" fill="url(#pat-terracotta)" stroke="rgba(255,255,255,0.45)" stroke-width="3" />
+                    <rect class="cc-accent-fill" x="483" y="236" width="84" height="84" rx="14" fill="url(#pat-terracotta)" stroke="rgba(255,255,255,0.45)" stroke-width="3" />
+                    <rect class="cc-accent-fill" x="579" y="186" width="84" height="84" rx="14" fill="url(#pat-terracotta)" stroke="rgba(255,255,255,0.45)" stroke-width="3" />
+                    <rect class="cc-accent-fill" x="579" y="286" width="84" height="84" rx="14" fill="url(#pat-terracotta)" stroke="rgba(255,255,255,0.45)" stroke-width="3" />
+                    <circle class="cc-accent-fill" cx="745" cy="278" r="56" fill="url(#pat-terracotta)" stroke="rgba(255,255,255,0.45)" stroke-width="3" />
                   </g>
 
                   <!-- Subtilus krašto rėmas vizualiam aiškumui -->
@@ -577,7 +588,7 @@
     </div>
   </footer>
 
-  <script src="js/main.js"></script>
-  <script src="js/epdm-tools.js"></script>
+  <script src="js/main.js?v=20270101"></script>
+  <script src="js/epdm-tools.js?v=20270101"></script>
 </body>
 </html>

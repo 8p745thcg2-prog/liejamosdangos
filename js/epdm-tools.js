@@ -58,8 +58,9 @@
   var combiner = document.getElementById('colorCombiner');
   if (!combiner) return;
 
-  var primaryImg = document.getElementById('epdmPrimaryImg');
-  var accentImg = document.getElementById('epdmAccentImg');
+  var primaryRect = document.getElementById('ccPrimaryRect');
+  var accentFills = combiner.querySelectorAll('.cc-accent-fill');
+  var accentStrokes = combiner.querySelectorAll('.cc-accent-stroke');
   var patGroups = combiner.querySelectorAll('.cc-pat-group');
   var patternLabel = document.getElementById('ccPatternLabel');
   var comboName = document.getElementById('ccComboName');
@@ -69,6 +70,12 @@
   var seg1 = document.getElementById('ccSeg1');
   var seg2 = document.getElementById('ccSeg2');
   var seg3 = document.getElementById('ccSeg3');
+
+  function imgToPatId(imgPath) {
+    if (!imgPath) return 'pat-green';
+    var m = imgPath.match(/epdm-([a-z]+)\.jpg/i);
+    return m ? 'pat-' + m[1].toLowerCase() : 'pat-green';
+  }
 
   var state = {
     primary: { name: 'Miško žalia', img: 'assets/swatches/epdm-green.jpg', tier: 'standard' },
@@ -80,18 +87,23 @@
 
   function updateUI() {
     var isSingle = state.pattern === 'single';
+    var primaryUrl = 'url(#' + imgToPatId(state.primary.img) + ')';
+    var accentUrl = 'url(#' + imgToPatId(state.accent.img) + ')';
 
-    if (primaryImg) {
-      primaryImg.setAttribute('href', state.primary.img);
-      primaryImg.setAttributeNS('http://www.w3.org/1999/xlink', 'xlink:href', state.primary.img);
+    if (primaryRect) {
+      primaryRect.setAttribute('fill', primaryUrl);
     }
-    if (accentImg) {
-      accentImg.setAttribute('href', state.accent.img);
-      accentImg.setAttributeNS('http://www.w3.org/1999/xlink', 'xlink:href', state.accent.img);
-    }
+    accentFills.forEach(function (el) {
+      el.setAttribute('fill', accentUrl);
+    });
+    accentStrokes.forEach(function (el) {
+      el.setAttribute('stroke', accentUrl);
+    });
 
     patGroups.forEach(function (g) {
-      g.classList.toggle('is-active', g.getAttribute('data-pat') === state.pattern);
+      var active = g.getAttribute('data-pat') === state.pattern;
+      g.classList.toggle('is-active', active);
+      g.style.display = active ? '' : 'none';
     });
 
     if (patternLabel) {
