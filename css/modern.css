@@ -2866,6 +2866,22 @@ body.menu-open {
   justify-content: center;
 }
 
+/* Mobilioje versijoje užklausos forma rodoma virš kontaktų kortelės */
+#uzklausos-forma {
+  scroll-margin-top: 88px;
+}
+
+@media (max-width: 900px) {
+  .contact-grid .contact-form-card {
+    order: 1;
+  }
+
+  .contact-grid .contact-info-card {
+    order: 2;
+  }
+}
+
+
 
 
 

@@ -194,7 +194,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const result = updateCalculator();
       const messageEl = document.getElementById("reqMessage");
       const typeEl = document.getElementById("reqType");
-      const formSection = document.getElementById("uzklausa");
+      const formSection = document.getElementById("uzklausos-forma") || document.getElementById("uzklausa");
 
       if (result && messageEl) {
         const calcSummaryText = [
