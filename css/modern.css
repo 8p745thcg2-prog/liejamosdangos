@@ -1864,3 +1864,33 @@ body {
     gap: 14px;
   }
 }
+
+/* Apsauga, kad viršutinio meniu punktai nelūžtų į dvi eilutes */
+.main-nav a {
+  white-space: nowrap;
+}
+
+@media (max-width: 1180px) {
+  .main-nav {
+    gap: 18px;
+  }
+
+  .main-nav a {
+    font-size: 0.88rem;
+  }
+}
+
+@media (max-width: 1024px) {
+  .main-nav,
+  .header-actions .btn {
+    display: none;
+  }
+
+  .nav-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
