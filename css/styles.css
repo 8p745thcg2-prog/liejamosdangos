@@ -55,6 +55,7 @@
 html {
   scroll-behavior: smooth;
   font-size: 16px;
+  overflow-x: clip;
 }
 
 body {
@@ -64,6 +65,7 @@ body {
   background-color: var(--surface);
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
 }
 
 img {
@@ -196,7 +198,9 @@ p {
   border: 1px solid transparent;
   cursor: pointer;
   transition: transform 0.16s ease, background-color 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease, color 0.18s ease;
-  white-space: nowrap;
+  text-align: center;
+  line-height: 1.3;
+  max-width: 100%;
 }
 
 .btn:active {
@@ -816,6 +820,8 @@ p {
 .calc-summary li {
   display: flex;
   justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
   font-size: 0.9rem;
   color: #dce2e5;
 }
@@ -823,6 +829,7 @@ p {
 .calc-summary li strong {
   color: #ffffff;
   font-weight: 600;
+  text-align: right;
 }
 
 .calc-note {
@@ -1283,11 +1290,19 @@ p {
   color: #939fa6;
 }
 
+.steps-grid--3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
 /* Responsyvumas */
 @media (max-width: 1040px) {
   .services-grid,
   .steps-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .steps-grid--3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
   .equipment-grid {
@@ -1307,14 +1322,19 @@ p {
 
   .nav-toggle {
     display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
   }
 
   .hero-grid,
   .split-section,
   .calc-wrapper,
-  .contact-grid {
+  .contact-grid,
+  .steps-grid--3 {
     grid-template-columns: 1fr;
-    gap: 36px;
+    gap: 32px;
   }
 
   .packages-grid {
@@ -1322,15 +1342,100 @@ p {
   }
 
   .hero {
-    padding: 48px 0 56px;
+    padding: 40px 0 48px;
   }
 
   .section {
-    padding: 64px 0;
+    padding: 56px 0;
+  }
+
+  .mobile-menu {
+    padding: 12px 20px 22px;
+  }
+
+  .mobile-menu a {
+    padding: 12px 0;
+    font-size: 1rem;
   }
 }
 
 @media (max-width: 600px) {
+  :root {
+    --header-height: 66px;
+  }
+
+  .container {
+    padding: 0 16px;
+  }
+
+  .header-inner {
+    gap: 12px;
+  }
+
+  .brand-logo {
+    height: 38px;
+  }
+
+  .brand-name {
+    font-size: 0.96rem;
+  }
+
+  .brand-sub {
+    font-size: 0.68rem;
+  }
+
+  .hero {
+    padding: 28px 0 38px;
+  }
+
+  .hero-copy h1 {
+    font-size: clamp(1.75rem, 7vw, 2.25rem);
+    margin-bottom: 14px;
+  }
+
+  .hero-lead {
+    font-size: 1rem;
+    margin-bottom: 22px;
+  }
+
+  .hero-facts {
+    gap: 14px;
+    padding-top: 20px;
+  }
+
+  .page-hero {
+    padding: 36px 0 32px;
+  }
+
+  .page-hero h1 {
+    font-size: clamp(1.75rem, 6.8vw, 2.25rem);
+  }
+
+  .page-hero p {
+    font-size: 0.98rem;
+  }
+
+  .breadcrumbs {
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+  }
+
+  .section {
+    padding: 46px 0;
+  }
+
+  .section-header {
+    margin-bottom: 28px;
+  }
+
+  .section-header h2 {
+    font-size: clamp(1.55rem, 6.2vw, 1.95rem);
+  }
+
+  .section-header p {
+    font-size: 0.96rem;
+  }
+
   .services-grid,
   .steps-grid,
   .equipment-grid,
@@ -1341,17 +1446,88 @@ p {
     grid-template-columns: 1fr;
   }
 
-  .calc-wrapper,
+  .calc-wrapper {
+    padding: 18px;
+    gap: 22px;
+  }
+
+  .calc-result {
+    padding: 22px 18px;
+  }
+
+  .calc-result__price {
+    font-size: clamp(1.65rem, 7.2vw, 2.15rem);
+  }
+
+  .range-row {
+    gap: 10px;
+  }
+
+  .range-value {
+    width: 82px;
+    min-width: 82px;
+    padding: 9px 8px;
+    font-size: 1rem;
+    flex-shrink: 0;
+  }
+
+  .input,
+  .select,
+  .textarea {
+    font-size: 1rem;
+    max-width: 100%;
+  }
+
   .contact-form-card,
-  .contact-info-card {
-    padding: 24px;
+  .contact-info-card,
+  .package-card {
+    padding: 22px 18px;
+  }
+
+  .equip-item,
+  .step-card {
+    padding: 20px 18px;
+  }
+
+  .faq-item summary {
+    padding: 15px 16px;
+    font-size: 0.96rem;
+  }
+
+  .faq-item__content {
+    padding: 0 16px 16px;
+    font-size: 0.92rem;
+  }
+
+  .data-table {
+    font-size: 0.86rem;
+  }
+
+  .data-table th,
+  .data-table td {
+    padding: 10px 12px;
   }
 
   .hero-actions {
     flex-direction: column;
+    gap: 10px;
+    margin-bottom: 26px;
   }
 
-  .hero-actions .btn {
+  .hero-actions .btn,
+  .btn--lg {
     width: 100%;
+    padding: 13px 18px;
+  }
+
+  .footer-grid {
+    gap: 26px;
+    padding-bottom: 28px;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
   }
 }
