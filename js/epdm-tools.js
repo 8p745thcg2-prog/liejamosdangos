@@ -41,3 +41,135 @@
     selectItem(initial);
   }
 })();
+
+/* EPDM spalvų ir raštų derintuvas (epdm-danga.html) */
+(function () {
+  var combiner = document.getElementById('colorCombiner');
+  if (!combiner) return;
+
+  var stage = document.getElementById('ccStage');
+  var layerPrimary = document.getElementById('ccLayerPrimary');
+  var layerAccent = document.getElementById('ccLayerAccent');
+  var layerAccent2 = document.getElementById('ccLayerAccent2');
+  var patternLabel = document.getElementById('ccPatternLabel');
+  var comboName = document.getElementById('ccComboName');
+  var tierBadge = document.getElementById('ccTierBadge');
+  var priceNote = document.getElementById('ccPriceNote');
+  var accentGroup = document.getElementById('ccAccentGroup');
+  var seg1 = document.getElementById('ccSeg1');
+  var seg2 = document.getElementById('ccSeg2');
+  var seg3 = document.getElementById('ccSeg3');
+
+  var state = {
+    primary: { name: 'Miško žalia', img: 'assets/swatches/epdm-green.jpg', tier: 'standard' },
+    accent: { name: 'Terakota', img: 'assets/swatches/epdm-terracotta.jpg', tier: 'standard' },
+    pattern: 'single',
+    patternLabel: 'Viena spalva',
+    patternCost: 0
+  };
+
+  function updateUI() {
+    var isSingle = state.pattern === 'single';
+
+    if (stage) {
+      stage.className = 'cc-stage pattern-' + state.pattern;
+    }
+    if (layerPrimary) {
+      layerPrimary.style.backgroundImage = "url('" + state.primary.img + "')";
+    }
+    if (layerAccent) {
+      layerAccent.style.backgroundImage = "url('" + state.accent.img + "')";
+    }
+    if (layerAccent2) {
+      layerAccent2.style.backgroundImage = "url('" + state.accent.img + "')";
+    }
+    if (patternLabel) {
+      patternLabel.textContent = state.patternLabel;
+    }
+    if (accentGroup) {
+      accentGroup.classList.toggle('is-muted', isSingle);
+    }
+
+    if (comboName) {
+      comboName.textContent = isSingle
+        ? state.primary.name
+        : state.primary.name + ' + ' + state.accent.name + ' · ' + state.patternLabel;
+    }
+
+    // Orientacinis kainos įtakos įvertinimas (be išgalvotų €/m²)
+    var score = 0;
+    if (state.primary.tier === 'premium') score += 2;
+    if (!isSingle && state.accent.tier === 'premium') score += 1;
+    score += state.patternCost;
+
+    var level = 1;
+    var badgeText = 'Ekonomiškesnis';
+    var badgeClass = 'cc-tier-badge cc-tier--low';
+    var noteText = 'Viena standartinės kainos grupės spalva – racionaliausias variantas pagal biudžetą.';
+
+    if (score >= 3) {
+      level = 3;
+      badgeText = 'Brangesnis variantas';
+      badgeClass = 'cc-tier-badge cc-tier--high';
+      noteText = 'Brangesnės kainos grupės spalvos ir (arba) sudėtingesnis raštas – didėja granulių, rišiklio ir rankinio liejimo sąnaudos.';
+    } else if (score >= 1) {
+      level = 2;
+      badgeText = 'Vidutinė kaina';
+      badgeClass = 'cc-tier-badge cc-tier--mid';
+      if (state.primary.tier === 'premium' && isSingle) {
+        noteText = 'Šviesesnė arba ryškesnė spalva paprastai brangesnė už klasikinius atspalvius (dažnai reikia UV atsparesnio rišiklio).';
+      } else {
+        noteText = 'Dviejų spalvų raštas ir (arba) akcento zona didina liejimo darbų laiką bei medžiagų išeigą.';
+      }
+    }
+
+    if (tierBadge) {
+      tierBadge.textContent = badgeText;
+      tierBadge.className = badgeClass;
+    }
+    if (priceNote) {
+      priceNote.textContent = noteText;
+    }
+    if (seg1) seg1.className = 'cc-meter-seg is-active level-' + level;
+    if (seg2) seg2.className = 'cc-meter-seg' + (level >= 2 ? ' is-active level-' + level : '');
+    if (seg3) seg3.className = 'cc-meter-seg' + (level >= 3 ? ' is-active level-' + level : '');
+  }
+
+  combiner.querySelectorAll('.cc-swatches').forEach(function (group) {
+    var target = group.getAttribute('data-target');
+    var btns = group.querySelectorAll('.cc-swatch');
+    btns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        btns.forEach(function (b) {
+          var active = b === btn;
+          b.classList.toggle('is-active', active);
+          b.setAttribute('aria-pressed', active ? 'true' : 'false');
+        });
+        state[target] = {
+          name: btn.getAttribute('data-name') || '',
+          img: btn.getAttribute('data-img') || '',
+          tier: btn.getAttribute('data-tier') || 'standard'
+        };
+        updateUI();
+      });
+    });
+  });
+
+  var patternBtns = combiner.querySelectorAll('.cc-pattern-btn');
+  patternBtns.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      patternBtns.forEach(function (b) {
+        var active = b === btn;
+        b.classList.toggle('is-active', active);
+        b.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
+      state.pattern = btn.getAttribute('data-pattern') || 'single';
+      state.patternLabel = btn.getAttribute('data-label') || 'Viena spalva';
+      state.patternCost = parseInt(btn.getAttribute('data-cost') || '0', 10);
+      updateUI();
+    });
+  });
+
+  updateUI();
+})();
+

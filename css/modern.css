@@ -2027,3 +2027,322 @@ body {
   }
 }
 
+/* EPDM spalvų ir raštų derintuvas (epdm-danga.html) */
+.color-combiner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.15fr);
+  gap: 28px;
+  margin-top: 22px;
+  align-items: start;
+}
+
+.cc-preview-col {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.cc-stage {
+  position: relative;
+  height: 290px;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-md);
+  background-color: #2c3135;
+}
+
+.cc-layer-primary,
+.cc-layer-accent,
+.cc-layer-accent-2 {
+  position: absolute;
+  inset: 0;
+  background-size: 220px 220px;
+  background-repeat: repeat;
+  transition: opacity 0.25s ease, transform 0.3s ease;
+}
+
+.cc-layer-accent,
+.cc-layer-accent-2 {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Raštas: Viena spalva */
+.cc-stage.pattern-single .cc-layer-accent,
+.cc-stage.pattern-single .cc-layer-accent-2 {
+  opacity: 0;
+}
+
+/* Raštas: Zonos / bangos */
+.cc-stage.pattern-zones .cc-layer-accent {
+  opacity: 1;
+  clip-path: ellipse(62% 58% at 100% 88%);
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.22);
+}
+
+.cc-stage.pattern-zones .cc-layer-accent-2 {
+  opacity: 1;
+  clip-path: circle(22% at 18% 22%);
+}
+
+/* Raštas: Apvadas / rėmelis */
+.cc-stage.pattern-border .cc-layer-accent {
+  opacity: 1;
+  inset: 0;
+  clip-path: polygon(
+    0% 0%, 100% 0%, 100% 100%, 0% 100%, 0% 0%,
+    11% 14%, 11% 86%, 89% 86%, 89% 14%, 11% 14%
+  );
+}
+
+/* Raštas: Apskritimai / akcentai */
+.cc-stage.pattern-circles .cc-layer-accent {
+  opacity: 1;
+  inset: auto;
+  width: 155px;
+  height: 155px;
+  border-radius: 50%;
+  left: 16%;
+  top: 22%;
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.25);
+}
+
+.cc-stage.pattern-circles .cc-layer-accent-2 {
+  opacity: 1;
+  inset: auto;
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  right: 16%;
+  bottom: 18%;
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.25);
+}
+
+.cc-stage-badge {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  z-index: 3;
+  background: rgba(24, 30, 34, 0.78);
+  color: #ffffff;
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: 999px;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.cc-price-box {
+  background-color: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  padding: 18px 20px;
+}
+
+.cc-price-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.cc-price-eyebrow {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+  margin-bottom: 2px;
+}
+
+.cc-price-head strong {
+  font-size: 1rem;
+  color: var(--ink);
+}
+
+.cc-tier-badge {
+  flex-shrink: 0;
+  font-size: 0.76rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.cc-tier--low {
+  background-color: rgba(23, 102, 57, 0.12);
+  color: var(--green-dark);
+}
+
+.cc-tier--mid {
+  background-color: rgba(180, 120, 20, 0.14);
+  color: #8a5600;
+}
+
+.cc-tier--high {
+  background-color: rgba(91, 17, 32, 0.12);
+  color: var(--burgundy);
+}
+
+.cc-meter {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.cc-meter-seg {
+  height: 6px;
+  border-radius: 999px;
+  background-color: var(--border);
+  transition: background-color 0.2s ease;
+}
+
+.cc-meter-seg.is-active.level-1 {
+  background-color: var(--green);
+}
+
+.cc-meter-seg.is-active.level-2 {
+  background-color: #c28218;
+}
+
+.cc-meter-seg.is-active.level-3 {
+  background-color: var(--burgundy);
+}
+
+.cc-price-note {
+  margin: 0 0 14px;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: var(--ink-muted);
+}
+
+.cc-controls-col {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.cc-group.is-muted {
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.cc-label {
+  display: block;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 10px;
+}
+
+.cc-swatches {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.cc-swatch {
+  appearance: none;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  padding: 6px;
+  border-radius: var(--radius-md);
+  border: 1.5px solid var(--border);
+  background-color: var(--surface);
+  cursor: pointer;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease, transform 0.16s ease;
+}
+
+.cc-swatch:hover {
+  border-color: var(--green);
+  transform: translateY(-1px);
+}
+
+.cc-swatch.is-active {
+  border-color: var(--green);
+  box-shadow: 0 0 0 2px rgba(23, 102, 57, 0.18);
+}
+
+.cc-swatch img {
+  width: 100%;
+  height: 44px;
+  object-fit: cover;
+  border-radius: 6px;
+  margin-bottom: 6px;
+}
+
+.cc-swatch span {
+  font-size: 0.83rem;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.2;
+}
+
+.cc-swatch small {
+  font-size: 0.72rem;
+  color: var(--ink-muted);
+  margin-top: 2px;
+}
+
+.cc-swatch small.is-premium {
+  color: var(--burgundy);
+  font-weight: 600;
+}
+
+.cc-patterns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.cc-pattern-btn {
+  appearance: none;
+  border: 1.5px solid var(--border-strong);
+  background-color: var(--surface);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 600;
+  padding: 9px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: border-color 0.16s ease, background-color 0.16s ease, color 0.16s ease;
+}
+
+.cc-pattern-btn:hover {
+  border-color: var(--green);
+  background-color: var(--green-tint);
+}
+
+.cc-pattern-btn.is-active {
+  background-color: var(--green);
+  border-color: var(--green);
+  color: #ffffff;
+}
+
+@media (max-width: 900px) {
+  .color-combiner {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+
+  .cc-stage {
+    height: 240px;
+  }
+}
+
+@media (max-width: 480px) {
+  .cc-swatches {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .cc-price-head {
+    flex-direction: column;
+    gap: 8px;
+  }
+}
+
+

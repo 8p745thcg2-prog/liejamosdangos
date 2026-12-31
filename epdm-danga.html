@@ -231,49 +231,147 @@
           <strong>Svarbu pagal HN 131:2023 ir LST EN 1177:</strong> tikslus reikiamas storis priklauso nuo konkrečios sertifikuotos dangos sistemos bandymų protokolo (granulių tankio, rišiklio proporcijų ir pagrindo tipo). Viešose vaikų žaidimų aikštelėse jokia danga nelaikoma saugia, jei kritimo aukštis viršija 3,0 m.
         </div>
 
-        <div style="margin-top: 48px;">
-          <span class="eyebrow">Populiariausios spalvos</span>
-          <h3 style="font-size: 1.45rem; margin-bottom: 8px;">EPDM granulių atspalvių pavyzdžiai</h3>
-          <p style="max-width: 620px;">Spalvas galima derinti tarpusavyje, atskirti skirtingas žaidimų zonas ar suformuoti paprastus geometrinius elementus.</p>
-          <div class="swatch-strip">
-            <div class="swatch-item">
-              <div class="swatch-photo">
-                <img src="assets/swatches/epdm-green.jpg" alt="Miško žalios spalvos liejamos EPDM dangos granulių tekstūra" loading="lazy">
+        <div style="margin-top: 52px;" id="spalvos">
+          <span class="eyebrow">Populiariausios spalvos ir raštai</span>
+          <h3 style="font-size: 1.55rem; margin-bottom: 8px;">EPDM spalvų ir raštų derintuvas</h3>
+          <p style="max-width: 680px;">Išbandykite realių granulių tekstūrų derinius ir raštus. Atkreipkite dėmesį: <strong>nuo pasirinktos spalvos ir rašto sudėtingumo labai priklauso galutinė dangos kaina</strong>.</p>
+
+          <div class="color-combiner" id="colorCombiner">
+            <div class="cc-preview-col">
+              <div class="cc-stage pattern-single" id="ccStage" role="img" aria-label="Pasirinkto EPDM spalvų derinio ir rašto vizualizacija">
+                <div class="cc-layer-primary" id="ccLayerPrimary" style="background-image: url('assets/swatches/epdm-green.jpg');"></div>
+                <div class="cc-layer-accent" id="ccLayerAccent" style="background-image: url('assets/swatches/epdm-terracotta.jpg');"></div>
+                <div class="cc-layer-accent-2" id="ccLayerAccent2" style="background-image: url('assets/swatches/epdm-terracotta.jpg');"></div>
+                <div class="cc-stage-badge" id="ccPatternLabel">Viena spalva</div>
               </div>
-              <span>Miško žalia</span>
+
+              <div class="cc-price-box" aria-live="polite">
+                <div class="cc-price-head">
+                  <div>
+                    <span class="cc-price-eyebrow">Pasirinktas derinys</span>
+                    <strong id="ccComboName">Miško žalia</strong>
+                  </div>
+                  <span class="cc-tier-badge cc-tier--low" id="ccTierBadge">Ekonomiškesnis</span>
+                </div>
+                <div class="cc-meter" aria-hidden="true">
+                  <span class="cc-meter-seg is-active" id="ccSeg1"></span>
+                  <span class="cc-meter-seg" id="ccSeg2"></span>
+                  <span class="cc-meter-seg" id="ccSeg3"></span>
+                </div>
+                <p class="cc-price-note" id="ccPriceNote">Viena standartinės kainos grupės spalva – racionaliausias variantas pagal biudžetą.</p>
+                <a href="index.html#uzklausa" class="btn btn--outline btn--sm" id="ccQuoteLink">Skaičiuoti su šiuo deriniu &rarr;</a>
+              </div>
             </div>
-            <div class="swatch-item">
-              <div class="swatch-photo">
-                <img src="assets/swatches/epdm-burgundy.jpg" alt="Bordo spalvos liejamos EPDM dangos granulių tekstūra" loading="lazy">
+
+            <div class="cc-controls-col">
+              <div class="cc-group">
+                <span class="cc-label">1. Pagrindinė spalva (fone)</span>
+                <div class="cc-swatches" role="group" aria-label="Pagrindinė spalva" data-target="primary">
+                  <button type="button" class="cc-swatch is-active" aria-pressed="true"
+                    data-name="Miško žalia" data-img="assets/swatches/epdm-green.jpg" data-tier="standard">
+                    <img src="assets/swatches/epdm-green.jpg" alt="" loading="lazy">
+                    <span>Miško žalia</span>
+                    <small>Standartinė</small>
+                  </button>
+                  <button type="button" class="cc-swatch" aria-pressed="false"
+                    data-name="Bordo" data-img="assets/swatches/epdm-burgundy.jpg" data-tier="standard">
+                    <img src="assets/swatches/epdm-burgundy.jpg" alt="" loading="lazy">
+                    <span>Bordo</span>
+                    <small>Standartinė</small>
+                  </button>
+                  <button type="button" class="cc-swatch" aria-pressed="false"
+                    data-name="Grafitinė" data-img="assets/swatches/epdm-charcoal.jpg" data-tier="standard">
+                    <img src="assets/swatches/epdm-charcoal.jpg" alt="" loading="lazy">
+                    <span>Grafitinė</span>
+                    <small>Standartinė</small>
+                  </button>
+                  <button type="button" class="cc-swatch" aria-pressed="false"
+                    data-name="Terakota" data-img="assets/swatches/epdm-terracotta.jpg" data-tier="standard">
+                    <img src="assets/swatches/epdm-terracotta.jpg" alt="" loading="lazy">
+                    <span>Terakota</span>
+                    <small>Standartinė</small>
+                  </button>
+                  <button type="button" class="cc-swatch" aria-pressed="false"
+                    data-name="Smėlio" data-img="assets/swatches/epdm-sand.jpg" data-tier="premium">
+                    <img src="assets/swatches/epdm-sand.jpg" alt="" loading="lazy">
+                    <span>Smėlio</span>
+                    <small class="is-premium">Brangesnė</small>
+                  </button>
+                  <button type="button" class="cc-swatch" aria-pressed="false"
+                    data-name="Mėlyna" data-img="assets/swatches/epdm-blue.jpg" data-tier="premium">
+                    <img src="assets/swatches/epdm-blue.jpg" alt="" loading="lazy">
+                    <span>Mėlyna</span>
+                    <small class="is-premium">Brangesnė</small>
+                  </button>
+                </div>
               </div>
-              <span>Bordo</span>
-            </div>
-            <div class="swatch-item">
-              <div class="swatch-photo">
-                <img src="assets/swatches/epdm-charcoal.jpg" alt="Grafitinės spalvos liejamos EPDM dangos granulių tekstūra" loading="lazy">
+
+              <div class="cc-group">
+                <span class="cc-label">2. Rašto pasirinkimas</span>
+                <div class="cc-patterns" role="group" aria-label="Rašto tipas">
+                  <button type="button" class="cc-pattern-btn is-active" aria-pressed="true" data-pattern="single" data-label="Viena spalva" data-cost="0">
+                    Viena spalva
+                  </button>
+                  <button type="button" class="cc-pattern-btn" aria-pressed="false" data-pattern="zones" data-label="Zonos / bangos" data-cost="1">
+                    Zonos / bangos
+                  </button>
+                  <button type="button" class="cc-pattern-btn" aria-pressed="false" data-pattern="border" data-label="Apvadas / rėmelis" data-cost="1">
+                    Apvadas / rėmelis
+                  </button>
+                  <button type="button" class="cc-pattern-btn" aria-pressed="false" data-pattern="circles" data-label="Apskritimai / akcentai" data-cost="2">
+                    Apskritimai
+                  </button>
+                </div>
               </div>
-              <span>Grafitinė</span>
-            </div>
-            <div class="swatch-item">
-              <div class="swatch-photo">
-                <img src="assets/swatches/epdm-terracotta.jpg" alt="Terakotos spalvos liejamos EPDM dangos granulių tekstūra" loading="lazy">
+
+              <div class="cc-group" id="ccAccentGroup">
+                <span class="cc-label">3. Akcento spalva (raštui)</span>
+                <div class="cc-swatches" role="group" aria-label="Akcento spalva" data-target="accent">
+                  <button type="button" class="cc-swatch" aria-pressed="false"
+                    data-name="Miško žalia" data-img="assets/swatches/epdm-green.jpg" data-tier="standard">
+                    <img src="assets/swatches/epdm-green.jpg" alt="" loading="lazy">
+                    <span>Miško žalia</span>
+                    <small>Standartinė</small>
+                  </button>
+                  <button type="button" class="cc-swatch" aria-pressed="false"
+                    data-name="Bordo" data-img="assets/swatches/epdm-burgundy.jpg" data-tier="standard">
+                    <img src="assets/swatches/epdm-burgundy.jpg" alt="" loading="lazy">
+                    <span>Bordo</span>
+                    <small>Standartinė</small>
+                  </button>
+                  <button type="button" class="cc-swatch" aria-pressed="false"
+                    data-name="Grafitinė" data-img="assets/swatches/epdm-charcoal.jpg" data-tier="standard">
+                    <img src="assets/swatches/epdm-charcoal.jpg" alt="" loading="lazy">
+                    <span>Grafitinė</span>
+                    <small>Standartinė</small>
+                  </button>
+                  <button type="button" class="cc-swatch is-active" aria-pressed="true"
+                    data-name="Terakota" data-img="assets/swatches/epdm-terracotta.jpg" data-tier="standard">
+                    <img src="assets/swatches/epdm-terracotta.jpg" alt="" loading="lazy">
+                    <span>Terakota</span>
+                    <small>Standartinė</small>
+                  </button>
+                  <button type="button" class="cc-swatch" aria-pressed="false"
+                    data-name="Smėlio" data-img="assets/swatches/epdm-sand.jpg" data-tier="premium">
+                    <img src="assets/swatches/epdm-sand.jpg" alt="" loading="lazy">
+                    <span>Smėlio</span>
+                    <small class="is-premium">Brangesnė</small>
+                  </button>
+                  <button type="button" class="cc-swatch" aria-pressed="false"
+                    data-name="Mėlyna" data-img="assets/swatches/epdm-blue.jpg" data-tier="premium">
+                    <img src="assets/swatches/epdm-blue.jpg" alt="" loading="lazy">
+                    <span>Mėlyna</span>
+                    <small class="is-premium">Brangesnė</small>
+                  </button>
+                </div>
               </div>
-              <span>Terakota</span>
-            </div>
-            <div class="swatch-item">
-              <div class="swatch-photo">
-                <img src="assets/swatches/epdm-sand.jpg" alt="Smėlio spalvos liejamos EPDM dangos granulių tekstūra" loading="lazy">
-              </div>
-              <span>Smėlio</span>
-            </div>
-            <div class="swatch-item">
-              <div class="swatch-photo">
-                <img src="assets/swatches/epdm-blue.jpg" alt="Mėlynos spalvos liejamos EPDM dangos granulių tekstūra" loading="lazy">
-              </div>
-              <span>Mėlyna</span>
             </div>
           </div>
-          <p class="swatch-disclaimer">Spalvos ekrane gali nežymiai skirtis nuo realių granulių pavyzdžių.</p>
+
+          <div class="tech-note-box" style="margin-top: 20px;">
+            <strong>Kodėl spalva ir raštas stipriai keičia kainą:</strong> šviesios ir ryškios EPDM granulės (pvz., smėlio, mėlyna) paprastai yra brangesnės ir dažnai reikalauja UV atsparaus (alifatinio) rišiklio, kad spalva nepagelstų. Papildomi spalvų perėjimai, juostos ar apskritimai didina rankinio liejimo darbų laiką ir medžiagų išeigą. Spalvos ekrane gali nežymiai skirtis nuo realių granulių pavyzdžių.
+          </div>
+
           <div style="margin-top: 28px;">
             <a href="sporto-dangos.html" class="btn btn--outline">Ieškote sporto dangos? Žiūrėti sportines dangas &rarr;</a>
           </div>
