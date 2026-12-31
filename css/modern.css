@@ -2345,4 +2345,71 @@ body {
   }
 }
 
+/* Dangos priežiūros ir remonto gidas (epdm-danga.html) */
+.care-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  margin-bottom: 24px;
+}
+
+.care-card {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  box-shadow: var(--shadow-sm);
+}
+
+.care-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background-color: var(--green-tint);
+  color: var(--green-dark);
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  font-weight: 800;
+  margin-bottom: 14px;
+}
+
+.care-card h3 {
+  font-size: 1.15rem;
+  margin: 0 0 12px;
+  color: var(--ink);
+}
+
+.care-card ul {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: var(--ink-muted);
+}
+
+.repair-compare {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+@media (max-width: 960px) {
+  .care-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .repair-compare {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+}
+
+
 
