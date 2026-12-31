@@ -242,4 +242,21 @@ document.addEventListener("DOMContentLoaded", () => {
       inquiryForm.reset();
     });
   }
+
+  // Automatinis užpildymas iš EPDM spalvų ir raštų derintuvo (epdm-danga.html)
+  const urlParams = new URLSearchParams(window.location.search);
+  const presetCombo = urlParams.get("derinys");
+  const presetLevel = urlParams.get("lygis");
+  if (presetCombo) {
+    const msgEl = document.getElementById("reqMessage");
+    const typeEl = document.getElementById("reqType");
+    if (msgEl && !msgEl.value.trim()) {
+      const lines = [`Pasirinktas EPDM spalvų derinys: ${presetCombo}`];
+      if (presetLevel) lines.push(`Orientacinė kainos grupė: ${presetLevel}`);
+      msgEl.value = lines.join("\n");
+    }
+    if (typeEl) {
+      typeEl.value = "Liejama EPDM / SBR danga";
+    }
+  }
 });

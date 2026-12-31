@@ -339,4 +339,21 @@ document.addEventListener("DOMContentLoaded", () => {
       window.print();
     });
   }
+
+  // Automatinis užpildymas iš storio parinkiklio (epdm-danga.html)
+  const params = new URLSearchParams(window.location.search);
+  const presetHic = params.get("hic");
+  const presetEquip = params.get("iranga");
+  if (presetHic && hicEl) {
+    const hasOpt = Array.from(hicEl.options).some((opt) => opt.value === presetHic);
+    if (hasOpt) {
+      hicEl.value = presetHic;
+    }
+  }
+  if (presetEquip && notesEl && !notesEl.value.trim()) {
+    notesEl.value = `Pasirinktas įrenginio tipas: ${presetEquip}`;
+  }
+  if (presetHic || presetEquip) {
+    updateSummary();
+  }
 });

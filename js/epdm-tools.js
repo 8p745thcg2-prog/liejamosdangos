@@ -9,7 +9,9 @@
   var resultBuild = document.getElementById('tpBuild');
   var resultNote = document.getElementById('tpNote');
   var resultTitle = document.getElementById('tpTitle');
+  var ctaLink = picker.querySelector('.tp-cta');
   var tableRows = document.querySelectorAll('#storiai .data-table tbody tr');
+  var rowToHic = ['0.6', '1.0', '1.3', '1.6', '2.0', '2.0'];
 
   function selectItem(btn) {
     buttons.forEach(function (b) {
@@ -18,7 +20,8 @@
       b.setAttribute('aria-pressed', isTarget ? 'true' : 'false');
     });
 
-    if (resultTitle) resultTitle.textContent = btn.getAttribute('data-title') || '';
+    var titleText = btn.getAttribute('data-title') || '';
+    if (resultTitle) resultTitle.textContent = titleText;
     if (resultThickness) resultThickness.textContent = btn.getAttribute('data-thickness') || '–';
     if (resultHic) resultHic.textContent = btn.getAttribute('data-hic') || '–';
     if (resultBuild) resultBuild.textContent = btn.getAttribute('data-build') || '–';
@@ -28,6 +31,14 @@
     tableRows.forEach(function (row, idx) {
       row.classList.toggle('is-highlighted', idx === rowIdx);
     });
+
+    if (ctaLink) {
+      var hicVal = rowToHic[rowIdx] || '';
+      var params = new URLSearchParams();
+      if (hicVal) params.set('hic', hicVal);
+      if (titleText) params.set('iranga', titleText);
+      ctaLink.setAttribute('href', 'projekto-parengimas.html?' + params.toString());
+    }
   }
 
   buttons.forEach(function (btn) {
@@ -133,6 +144,17 @@
     if (seg1) seg1.className = 'cc-meter-seg is-active level-' + level;
     if (seg2) seg2.className = 'cc-meter-seg' + (level >= 2 ? ' is-active level-' + level : '');
     if (seg3) seg3.className = 'cc-meter-seg' + (level >= 3 ? ' is-active level-' + level : '');
+
+    var quoteLink = document.getElementById('ccQuoteLink');
+    if (quoteLink) {
+      var comboText = isSingle
+        ? state.primary.name
+        : state.primary.name + ' + ' + state.accent.name + ' (' + state.patternLabel + ')';
+      var qParams = new URLSearchParams();
+      qParams.set('derinys', comboText);
+      qParams.set('lygis', badgeText);
+      quoteLink.setAttribute('href', 'index.html?' + qParams.toString() + '#uzklausa');
+    }
   }
 
   combiner.querySelectorAll('.cc-swatches').forEach(function (group) {
