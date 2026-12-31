@@ -21,7 +21,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css?v=20270101">
-  <link rel="stylesheet" href="css/modern.css?v=20270104">
+  <link rel="stylesheet" href="css/modern.css?v=20270105">
   <link rel="icon" type="image/png" href="assets/logo.png">
 </head>
 <body>
@@ -75,38 +75,97 @@
       <div class="header-actions">
         <a href="index.html#uzklausa" class="btn btn--primary btn--sm">Gauti sąmatą</a>
         <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mobileMenu" aria-label="Atidaryti meniu">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <svg class="icon-menu" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
             <line x1="3" y1="6" x2="21" y2="6"></line>
             <line x1="3" y1="12" x2="21" y2="12"></line>
             <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+          <svg class="icon-close" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="5" y1="5" x2="19" y2="19"></line>
+            <line x1="19" y1="5" x2="5" y2="19"></line>
           </svg>
         </button>
       </div>
     </div>
 
-    <div class="mobile-menu" id="mobileMenu">
-      <div class="mobile-menu-group">
+    <div class="mobile-menu-backdrop" id="mobileMenuBackdrop" aria-hidden="true"></div>
+    <div class="mobile-menu" id="mobileMenu" aria-label="Mobilioji navigacija">
+      <div class="mobile-menu-section">
         <span class="mobile-menu-label">Greitieji įrankiai</span>
         <div class="mobile-menu-tools">
-          <a href="index.html#skaiciuokle">Skaičiuoklė</a>
-          <a href="epdm-danga.html#storiai">HIC storis</a>
-          <a href="epdm-danga.html#spalvos">Spalvų derintuvas</a>
-          <a href="sporto-dangos.html#sporto-dangos">Sporto vedlys</a>
-          <a href="projekto-parengimas.html">Specifikacija</a>
-          <a href="ugdymo-istaigoms.html#kontrolinis-sarasas">Pirkimo sąrašas</a>
+          <a href="index.html#skaiciuokle">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="11" x2="8" y2="11.01"/><line x1="12" y1="11" x2="12" y2="11.01"/><line x1="16" y1="11" x2="16" y2="11.01"/><line x1="8" y1="15" x2="8" y2="15.01"/><line x1="12" y1="15" x2="12" y2="15.01"/><line x1="16" y1="15" x2="16" y2="19"/></svg>
+            <span>Skaičiuoklė</span>
+          </a>
+          <a href="epdm-danga.html#storiai">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18"/><path d="m8 7 4-4 4 4"/><path d="m8 17 4 4 4-4"/></svg>
+            <span>HIC storis</span>
+          </a>
+          <a href="epdm-danga.html#spalvos">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="10.5" r="2.5"/><circle cx="8.5" cy="7.5" r="2.5"/><circle cx="6.5" cy="12.5" r="2.5"/><path d="M12 22a9 9 0 0 1-9-9c0-5 4-9 9-9s9 4 9 9c0 3-2 4-4 4h-2a2 2 0 0 0-2 2v1a2 2 0 0 1-1 2z"/></svg>
+            <span>Spalvos ir raštai</span>
+          </a>
+          <a href="sporto-dangos.html#sporto-dangos">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8"/><path d="M3.6 15h16.8"/><path d="M12 3a14 14 0 0 1 0 18"/><path d="M12 3a14 14 0 0 0 0 18"/></svg>
+            <span>Sporto vedlys</span>
+          </a>
+          <a href="projekto-parengimas.html">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
+            <span>Specifikacija</span>
+          </a>
+          <a href="ugdymo-istaigoms.html#kontrolinis-sarasas">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 11 3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+            <span>Pirkimo sąrašas</span>
+          </a>
         </div>
       </div>
-      <div class="mobile-menu-group">
+
+      <div class="mobile-menu-section">
         <span class="mobile-menu-label">Puslapiai</span>
-        <a href="index.html">Pradinis</a>
-        <a href="epdm-danga.html">Apsauginės dangos (EPDM / SBR)</a>
-        <a href="sporto-dangos.html">Sportinės dangos</a>
-        <a href="zaidimu-iranga.html">Žaidimų aikštelių įranga</a>
-        <a href="projekto-parengimas.html">Projektas pirkimams</a>
-        <a href="ugdymo-istaigoms.html">Ugdymo įstaigoms</a>
-        <a href="epdm-danga.html#prieziura">Priežiūra ir remontas</a>
+        <a href="index.html" class="mm-link">Pradinis <span class="mm-arrow" aria-hidden="true">&rsaquo;</span></a>
+
+        <details class="mm-accordion" open>
+          <summary class="is-active">Apsauginės dangos (EPDM / SBR)</summary>
+          <div class="mm-sub">
+            <a href="epdm-danga.html">Apie EPDM / SBR dangą</a>
+            <a href="epdm-danga.html#storiai">Storio parinkiklis (HIC)</a>
+            <a href="epdm-danga.html#spalvos">Spalvų ir raštų derintuvas</a>
+            <a href="epdm-danga.html#prieziura">Priežiūra ir remontas</a>
+          </div>
+        </details>
+
+        <details class="mm-accordion">
+          <summary class="">Sportinės dangos</summary>
+          <div class="mm-sub">
+            <a href="sporto-dangos.html">Sporto dangų palyginimas</a>
+            <a href="sporto-dangos.html#sporto-dangos">Parinkiklis pagal sporto šaką</a>
+          </div>
+        </details>
+
+        <details class="mm-accordion">
+          <summary class="">Žaidimų aikštelių įranga</summary>
+          <div class="mm-sub">
+            <a href="zaidimu-iranga.html">Įrangos kategorijos</a>
+            <a href="zaidimu-iranga.html#parinkimas">Pagal amžių ir medžiagas</a>
+          </div>
+        </details>
+
+        <a href="projekto-parengimas.html" class="mm-link">Projektas pirkimams <span class="mm-arrow" aria-hidden="true">&rsaquo;</span></a>
+
+        <details class="mm-accordion">
+          <summary class="">Ugdymo įstaigoms</summary>
+          <div class="mm-sub">
+            <a href="ugdymo-istaigoms.html">HN 131:2023 reikalavimai</a>
+            <a href="ugdymo-istaigoms.html#pagrindas">Pagrindo paruošimo gidas</a>
+            <a href="ugdymo-istaigoms.html#kontrolinis-sarasas">Pirkimo kontrolinis sąrašas</a>
+          </div>
+        </details>
       </div>
-      <a href="index.html#uzklausa" class="btn btn--primary" style="margin-top: 8px;">Gauti sąmatą</a>
+
+      <div class="mobile-menu-cta">
+        <a href="tel:+37064111306" class="btn btn--outline">Skambinti</a>
+        <a href="index.html#uzklausa" class="btn btn--primary">Gauti sąmatą</a>
+      </div>
     </div>
   </header>
 
@@ -629,7 +688,7 @@
     </div>
   </footer>
 
-  <script src="js/main.js?v=20270104"></script>
+  <script src="js/main.js?v=20270105"></script>
   <script src="js/epdm-tools.js?v=20270101"></script>
 </body>
 </html>

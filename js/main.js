@@ -6,24 +6,39 @@ document.addEventListener("DOMContentLoaded", () => {
   // 1. Mobilus meniu
   const navToggle = document.getElementById("navToggle");
   const mobileMenu = document.getElementById("mobileMenu");
+  const mobileBackdrop = document.getElementById("mobileMenuBackdrop");
+
+  const closeMobileMenu = () => {
+    if (!mobileMenu || !navToggle) return;
+    mobileMenu.classList.remove("is-open");
+    if (mobileBackdrop) mobileBackdrop.classList.remove("is-open");
+    document.body.classList.remove("menu-open");
+    navToggle.classList.remove("is-open");
+    navToggle.setAttribute("aria-expanded", "false");
+    navToggle.setAttribute("aria-label", "Atidaryti meniu");
+  };
 
   if (navToggle && mobileMenu) {
     navToggle.addEventListener("click", () => {
       const isOpen = mobileMenu.classList.toggle("is-open");
+      if (mobileBackdrop) mobileBackdrop.classList.toggle("is-open", isOpen);
+      document.body.classList.toggle("menu-open", isOpen);
+      navToggle.classList.toggle("is-open", isOpen);
       navToggle.setAttribute("aria-expanded", String(isOpen));
+      navToggle.setAttribute("aria-label", isOpen ? "Uždaryti meniu" : "Atidaryti meniu");
     });
 
+    if (mobileBackdrop) {
+      mobileBackdrop.addEventListener("click", closeMobileMenu);
+    }
+
     mobileMenu.querySelectorAll("a").forEach((link) => {
-      link.addEventListener("click", () => {
-        mobileMenu.classList.remove("is-open");
-        navToggle.setAttribute("aria-expanded", "false");
-      });
+      link.addEventListener("click", closeMobileMenu);
     });
 
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
-        mobileMenu.classList.remove("is-open");
-        navToggle.setAttribute("aria-expanded", "false");
+        closeMobileMenu();
         document.querySelectorAll(".nav-dropdown.is-open").forEach((d) => d.classList.remove("is-open"));
         if (document.activeElement) document.activeElement.blur();
       }
