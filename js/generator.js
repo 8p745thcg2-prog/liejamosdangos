@@ -59,32 +59,46 @@ document.addEventListener("DOMContentLoaded", () => {
       .replace(/"/g, "&quot;");
 
   function getValues() {
-    const area = Math.max(10, Number(areaEl.value) || 0);
+    const rawArea = Number(areaEl.value);
+    const area = areaEl.value.trim() && rawArea > 0 ? rawArea : 0;
+
     const hicOpt = hicEl.options[hicEl.selectedIndex];
-    const thickness = Number(hicOpt.dataset.thickness || 40);
-    const hicLabel = hicOpt.text;
+    const hasHic = Boolean(hicEl.value);
+    const thickness = hasHic ? Number(hicOpt.dataset.thickness || 0) : 0;
+    const hicLabel = hasHic ? hicOpt.text : "";
 
     const systemOpt = systemEl.options[systemEl.selectedIndex];
-    const baseRate = Number(systemOpt.dataset.rate || 82);
-    const systemLabel = systemOpt.text;
-    const systemValue = systemOpt.value;
+    const hasSystem = Boolean(systemEl.value);
+    const baseRate = hasSystem ? Number(systemOpt.dataset.rate || 0) : 0;
+    const systemLabel = hasSystem ? systemOpt.text : "";
+    const systemValue = hasSystem ? systemOpt.value : "";
 
     const purposeValue = purposeEl.value;
-    const purposeLabel = purposeEl.options[purposeEl.selectedIndex].text;
+    const purposeLabel = purposeValue ? purposeEl.options[purposeEl.selectedIndex].text : "";
 
-    const extra = thicknessExtraMap[thickness] ?? 18;
-    const baseCost = area * (baseRate + extra);
-    const needsBaseWork = baseEl.value.toLowerCase().includes("neparuoštas") ||
-                          baseEl.value.toLowerCase().includes("papildomai");
-    const minTotal = baseCost * 0.9 + (needsBaseWork ? area * 22 : 0);
-    const maxTotal = baseCost * 1.12 + (needsBaseWork ? area * 34 : 0);
+    const base = baseEl.value;
+    const needsBaseWork =
+      Boolean(base) &&
+      (base.toLowerCase().includes("neparuoštas") ||
+        base.toLowerCase().includes("papildomai"));
+
+    let minTotal = 0;
+    let maxTotal = 0;
+    if (area > 0 && hasHic && hasSystem) {
+      const extra = thicknessExtraMap[thickness] ?? 18;
+      const baseCost = area * (baseRate + extra);
+      minTotal = baseCost * 0.9 + (needsBaseWork ? area * 22 : 0);
+      maxTotal = baseCost * 1.12 + (needsBaseWork ? area * 34 : 0);
+    }
 
     const standards =
       purposeValue === "playground"
         ? "EN 1177 / HN 131:2015"
         : purposeValue === "sport"
         ? "EN 14877"
-        : "EN 1177";
+        : purposeValue === "universal"
+        ? "EN 1177"
+        : "";
 
     return {
       orgType: orgTypeEl.value,
@@ -92,13 +106,15 @@ document.addEventListener("DOMContentLoaded", () => {
       purposeValue,
       purposeLabel,
       area,
+      hasHic,
       hicLabel,
       thickness,
+      hasSystem,
       systemValue,
       systemLabel,
-      base: baseEl.value,
+      base,
       needsBaseWork,
-      color: colorEl.value,
+      color: colorEl.value || "Nenurodyta (derinama)",
       email: emailEl.value.trim(),
       orgName: orgNameEl.value.trim(),
       phone: phoneEl.value.trim(),
@@ -111,11 +127,18 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function updateSummary() {
     const v = getValues();
-    if (metricThicknessEl) metricThicknessEl.textContent = `${v.thickness} mm`;
-    if (metricAreaEl) metricAreaEl.textContent = `${v.area} m²`;
-    if (metricStandardsEl) metricStandardsEl.textContent = v.standards;
+    if (metricThicknessEl) {
+      metricThicknessEl.textContent = v.hasHic ? `${v.thickness} mm` : "–";
+    }
+    if (metricAreaEl) {
+      metricAreaEl.textContent = v.area > 0 ? `${v.area} m²` : "–";
+    }
+    if (metricStandardsEl) {
+      metricStandardsEl.textContent = v.standards || "–";
+    }
     if (metricBudgetEl) {
-      metricBudgetEl.textContent = `${formatEur(v.minTotal)} – ${formatEur(v.maxTotal)}`;
+      metricBudgetEl.textContent =
+        v.minTotal > 0 ? `${formatEur(v.minTotal)} – ${formatEur(v.maxTotal)}` : "–";
     }
   }
 
@@ -230,8 +253,19 @@ document.addEventListener("DOMContentLoaded", () => {
     e.preventDefault();
     const v = getValues();
 
-    if (!v.city || !v.email || !v.email.includes("@")) {
-      errorEl.textContent = "Įveskite miestą / rajoną ir teisingą el. pašto adresą.";
+    if (
+      !v.orgType ||
+      !v.city ||
+      !v.purposeValue ||
+      v.area <= 0 ||
+      !v.hasHic ||
+      !v.hasSystem ||
+      !v.base ||
+      !v.email ||
+      !v.email.includes("@")
+    ) {
+      errorEl.textContent =
+        "Užpildykite visus privalomus laukus, pažymėtus žvaigždute (*), ir įveskite teisingą el. pašto adresą.";
       errorEl.className = "form-status is-visible";
       errorEl.style.backgroundColor = "#f7eef0";
       errorEl.style.border = "1px solid #e2c6cb";

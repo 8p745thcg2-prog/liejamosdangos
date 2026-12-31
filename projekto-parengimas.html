@@ -80,8 +80,9 @@
             <form id="specGenForm" class="form-stack" novalidate>
               <div class="form-row-2">
                 <div class="form-field">
-                  <label for="genOrgType">Užsakovo tipas</label>
-                  <select id="genOrgType" class="select">
+                  <label for="genOrgType">Užsakovo tipas *</label>
+                  <select id="genOrgType" class="select" required>
+                    <option value="" selected disabled>Pasirinkite...</option>
                     <option value="Vaikų darželis / lopšelis">Vaikų darželis / lopšelis</option>
                     <option value="Mokykla / gimnazija">Mokykla / gimnazija</option>
                     <option value="Seniūnija / savivaldybė">Seniūnija / savivaldybė</option>
@@ -97,8 +98,9 @@
 
               <div class="form-row-2">
                 <div class="form-field">
-                  <label for="genPurpose">Aikštelės paskirtis</label>
-                  <select id="genPurpose" class="select">
+                  <label for="genPurpose">Aikštelės paskirtis *</label>
+                  <select id="genPurpose" class="select" required>
+                    <option value="" selected disabled>Pasirinkite...</option>
                     <option value="playground">Vaikų žaidimų aikštelė</option>
                     <option value="sport">Lauko sporto aikštelė</option>
                     <option value="universal">Universali laisvalaikio zona</option>
@@ -106,24 +108,26 @@
                 </div>
                 <div class="form-field">
                   <label for="genArea">Dangos plotas (m²) *</label>
-                  <input type="number" id="genArea" class="input" min="10" max="5000" value="100" required>
+                  <input type="number" id="genArea" class="input" min="10" max="5000" placeholder="Pvz., 100" required>
                 </div>
               </div>
 
               <div class="form-row-2">
                 <div class="form-field">
-                  <label for="genHic">Didžiausias kritimo aukštis (HIC)</label>
-                  <select id="genHic" class="select">
+                  <label for="genHic">Didžiausias kritimo aukštis (HIC) *</label>
+                  <select id="genHic" class="select" required>
+                    <option value="" selected disabled>Pasirinkite...</option>
                     <option value="0.6" data-thickness="15">Iki 0,6 m (arba sporto zona)</option>
                     <option value="1.0" data-thickness="30">Iki 1,0 m</option>
-                    <option value="1.3" data-thickness="40" selected>Iki 1,3 m</option>
+                    <option value="1.3" data-thickness="40">Iki 1,3 m</option>
                     <option value="1.6" data-thickness="50">Iki 1,5 – 1,7 m</option>
                     <option value="2.0" data-thickness="65">1,8 m ir daugiau</option>
                   </select>
                 </div>
                 <div class="form-field">
-                  <label for="genSystem">Dangos sistema</label>
-                  <select id="genSystem" class="select">
+                  <label for="genSystem">Dangos sistema *</label>
+                  <select id="genSystem" class="select" required>
+                    <option value="" selected disabled>Pasirinkite...</option>
                     <option value="epdm" data-rate="82">EPDM (spalvotas viršutinis sluoksnis)</option>
                     <option value="sbr" data-rate="62">SBR + EPDM (dviejų sluoksnių sistema)</option>
                     <option value="sport" data-rate="58">Sportinė liejama danga</option>
@@ -133,8 +137,9 @@
 
               <div class="form-row-2">
                 <div class="form-field">
-                  <label for="genBase">Esamas pagrindas</label>
-                  <select id="genBase" class="select">
+                  <label for="genBase">Esamas pagrindas *</label>
+                  <select id="genBase" class="select" required>
+                    <option value="" selected disabled>Pasirinkite...</option>
                     <option value="Asfalto pagrindas (esamas)">Asfaltas (jau įrengtas)</option>
                     <option value="Betono pagrindas (esamas)">Betonas (jau įrengtas)</option>
                     <option value="Sutankintos skaldos pagrindas">Sutankinta skalda</option>
@@ -144,6 +149,7 @@
                 <div class="form-field">
                   <label for="genColor">Pageidaujama spalva</label>
                   <select id="genColor" class="select">
+                    <option value="" selected>Pasirinkite...</option>
                     <option value="Miško žalia">Miško žalia</option>
                     <option value="Bordo">Bordo</option>
                     <option value="Grafitinė">Grafitinė</option>
@@ -195,19 +201,19 @@
               <div class="gen-metrics">
                 <div class="gen-metric">
                   <span>Rekomenduojamas storis</span>
-                  <strong id="genMetricThickness">40 mm</strong>
+                  <strong id="genMetricThickness">–</strong>
                 </div>
                 <div class="gen-metric">
                   <span>Plotas</span>
-                  <strong id="genMetricArea">100 m²</strong>
+                  <strong id="genMetricArea">–</strong>
                 </div>
                 <div class="gen-metric">
                   <span>Standartai</span>
-                  <strong id="genMetricStandards">EN 1177 / HN 131:2015</strong>
+                  <strong id="genMetricStandards">–</strong>
                 </div>
                 <div class="gen-metric">
                   <span>Orientacinis biudžetas</span>
-                  <strong id="genMetricBudget">8 800 – 10 800 €</strong>
+                  <strong id="genMetricBudget">–</strong>
                 </div>
               </div>
               <p class="calc-note">Kainos orientacinės (be PVM), skirtos pirminiam biudžeto įvertinimui. Prieš pirkimą specifikaciją visada rekomenduojame patikslinti pagal realų objektą.</p>
