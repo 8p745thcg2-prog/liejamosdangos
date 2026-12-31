@@ -2383,8 +2383,10 @@ body {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 34px;
+  min-width: 34px;
   height: 34px;
+  padding: 0 12px;
+  white-space: nowrap;
   border-radius: 10px;
   background-color: var(--green-tint);
   color: var(--green-dark);
