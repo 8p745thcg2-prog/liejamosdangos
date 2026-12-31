@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://8p745thcg2-prog.github.io/liejamosdangos/sitemap.xml
