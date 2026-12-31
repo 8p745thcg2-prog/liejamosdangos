@@ -340,20 +340,28 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // Automatinis užpildymas iš storio parinkiklio (epdm-danga.html)
+  // Automatinis užpildymas iš storio arba sporto parinkiklio
   const params = new URLSearchParams(window.location.search);
+  const presetPurpose = params.get("purpose");
   const presetHic = params.get("hic");
+  const presetSystem = params.get("system");
   const presetEquip = params.get("iranga");
+  if (presetPurpose && purposeEl) {
+    const hasOpt = Array.from(purposeEl.options).some((opt) => opt.value === presetPurpose);
+    if (hasOpt) purposeEl.value = presetPurpose;
+  }
   if (presetHic && hicEl) {
     const hasOpt = Array.from(hicEl.options).some((opt) => opt.value === presetHic);
-    if (hasOpt) {
-      hicEl.value = presetHic;
-    }
+    if (hasOpt) hicEl.value = presetHic;
+  }
+  if (presetSystem && systemEl) {
+    const hasOpt = Array.from(systemEl.options).some((opt) => opt.value === presetSystem);
+    if (hasOpt) systemEl.value = presetSystem;
   }
   if (presetEquip && notesEl && !notesEl.value.trim()) {
-    notesEl.value = `Pasirinktas įrenginio tipas: ${presetEquip}`;
+    notesEl.value = `Pasirinktas tipas / paskirtis: ${presetEquip}`;
   }
-  if (presetHic || presetEquip) {
+  if (presetPurpose || presetHic || presetSystem || presetEquip) {
     updateSummary();
   }
 });

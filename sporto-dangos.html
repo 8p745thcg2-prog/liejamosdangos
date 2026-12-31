@@ -106,7 +106,76 @@
         <div class="section-header">
           <span class="eyebrow">Pagrindiniai tipai</span>
           <h2>Lauko sporto dangų palyginimas</h2>
-          <p>Keturios dažniausiai Lietuvoje naudojamos lauko sporto dangų sistemos.</p>
+          <p>Pasirinkite sporto šaką ar aikštelės paskirtį – iškart pamatysite tinkamiausią dangos sistemą ir rekomenduojamą pagrindą.</p>
+        </div>
+
+        <div class="thickness-picker" id="sportPicker" aria-label="Greitas sportinės dangos parinkiklis pagal paskirtį">
+          <div class="equip-grid" role="group" aria-label="Pasirinkite sporto šaką">
+            <button type="button" class="equip-btn is-active" aria-pressed="true" data-row="0"
+              data-title="Universali mokyklos, seniūnijos ar daugiabučio aikštelė"
+              data-system="Vandeniui laidi EPDM / SBR"
+              data-system-val="sport"
+              data-thickness="12 – 15 mm"
+              data-base="Asfaltas arba betonas su nuolydžiu"
+              data-note="Ekonomiškiausias ir praktiškiausias pasirinkimas bendro naudojimo aikštelėms. Lietus greitai susigeria, nesusidaro balos.">
+              Universali aikštelė
+            </button>
+            <button type="button" class="equip-btn" aria-pressed="false" data-row="1"
+              data-title="Krepšinio ir 3×3 aikštelės"
+              data-system="Purškiama sporto danga (2S)"
+              data-system-val="sport_spray"
+              data-thickness="12 – 15 mm"
+              data-base="Lygi asfalto arba betono danga"
+              data-note="Smulkesnė viršutinė tekstūra užtikrina gerą sukibimą, atsparumą trinčiai ir tolygų kamuolio atšokimą.">
+              Krepšinis / 3×3
+            </button>
+            <button type="button" class="equip-btn" aria-pressed="false" data-row="2"
+              data-title="Bėgimo takai ir lengvosios atletikos sektoriai"
+              data-system="Pilna poliuretaninė (PUR) danga"
+              data-system-val="sport_pur"
+              data-thickness="13 – 16 mm"
+              data-base="Asfaltas su tiksliais nuolydžiais (nelaidi sistema)"
+              data-note="Maksimalus elastingumas ir ilgaamžiškumas, atspari sportinei avalynei su dygliais.">
+              Bėgimo takas / stadionas
+            </button>
+            <button type="button" class="equip-btn" aria-pressed="false" data-row="3"
+              data-title="Lauko teniso ir padelio kortai"
+              data-system="Akrilinė kieta danga"
+              data-system-val="sport_acrylic"
+              data-thickness="2 – 4 mm (keliais sluoksniais)"
+              data-base="Itin lygus asfaltas arba betonas su nuolydžiu"
+              data-note="Greitas ir tikslus kamuolio atšokimas. Dėl nelaidumo ypač svarbu tiksliai suformuoti vandens nuvedimo nuolydžiai.">
+              Tenisas / padelis
+            </button>
+            <button type="button" class="equip-btn" aria-pressed="false" data-row="-1"
+              data-title="Futbolo ir daugiafunkcės žalios aikštelės"
+              data-system="Dirbtinė žolė (su užpildu)"
+              data-system-val=""
+              data-thickness="20 – 60 mm (pagal paskirtį)"
+              data-base="Sutankinta skalda su drenažu"
+              data-note="Minkšta, vizualiai artima natūraliai vejai danga. Priklausomai nuo intensyvumo naudojamas kvarcinio smėlio ar kombinuotas užpildas.">
+              Futbolas
+            </button>
+          </div>
+
+          <div class="tp-result" aria-live="polite">
+            <div class="tp-result__main">
+              <span class="tp-result__eyebrow" id="spTitle">Universali mokyklos, seniūnijos ar daugiabučio aikštelė</span>
+              <div class="tp-result__value" id="spSystem">Vandeniui laidi EPDM / SBR</div>
+              <p class="tp-result__note" id="spNote">Ekonomiškiausias ir praktiškiausias pasirinkimas bendro naudojimo aikštelėms. Lietus greitai susigeria, nesusidaro balos.</p>
+            </div>
+            <div class="tp-result__meta">
+              <div class="tp-meta-item">
+                <span>Tipinis storis</span>
+                <strong id="spThickness">12 – 15 mm</strong>
+              </div>
+              <div class="tp-meta-item">
+                <span>Rekomenduojamas pagrindas</span>
+                <strong id="spBase">Asfaltas arba betonas su nuolydžiu</strong>
+              </div>
+              <a href="projekto-parengimas.html?purpose=sport&amp;hic=0.6&amp;system=sport" class="btn btn--primary btn--sm tp-cta" id="spCta">Rengti specifikaciją &rarr;</a>
+            </div>
+          </div>
         </div>
 
         <div class="benefits-grid">
@@ -238,5 +307,6 @@
   </footer>
 
   <script src="js/main.js"></script>
+  <script src="js/epdm-tools.js"></script>
 </body>
 </html>

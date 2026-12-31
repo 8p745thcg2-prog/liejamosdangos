@@ -195,3 +195,61 @@
   updateUI();
 })();
 
+/* Sportinės dangos parinkiklis pagal sporto šaką (sporto-dangos.html) */
+(function () {
+  var picker = document.getElementById('sportPicker');
+  if (!picker) return;
+
+  var buttons = picker.querySelectorAll('.equip-btn');
+  var titleEl = document.getElementById('spTitle');
+  var sysEl = document.getElementById('spSystem');
+  var noteEl = document.getElementById('spNote');
+  var thickEl = document.getElementById('spThickness');
+  var baseEl = document.getElementById('spBase');
+  var ctaEl = document.getElementById('spCta');
+  var tableRows = document.querySelectorAll('.data-table tbody tr');
+
+  function selectSport(btn) {
+    buttons.forEach(function (b) {
+      var active = b === btn;
+      b.classList.toggle('is-active', active);
+      b.setAttribute('aria-pressed', active ? 'true' : 'false');
+    });
+
+    var title = btn.getAttribute('data-title') || '';
+    var sysVal = btn.getAttribute('data-system-val') || '';
+
+    if (titleEl) titleEl.textContent = title;
+    if (sysEl) sysEl.textContent = btn.getAttribute('data-system') || '';
+    if (noteEl) noteEl.textContent = btn.getAttribute('data-note') || '';
+    if (thickEl) thickEl.textContent = btn.getAttribute('data-thickness') || '';
+    if (baseEl) baseEl.textContent = btn.getAttribute('data-base') || '';
+
+    var rowIdx = parseInt(btn.getAttribute('data-row'), 10);
+    tableRows.forEach(function (row, idx) {
+      row.classList.toggle('is-highlighted', rowIdx >= 0 && idx === rowIdx);
+    });
+
+    if (ctaEl) {
+      var params = new URLSearchParams();
+      params.set('purpose', 'sport');
+      params.set('hic', '0.6');
+      if (sysVal) params.set('system', sysVal);
+      if (title) params.set('iranga', title);
+      ctaEl.setAttribute('href', 'projekto-parengimas.html?' + params.toString());
+    }
+  }
+
+  buttons.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      selectSport(btn);
+    });
+  });
+
+  var initial = picker.querySelector('.equip-btn.is-active') || buttons[0];
+  if (initial) {
+    selectSport(initial);
+  }
+})();
+
+
