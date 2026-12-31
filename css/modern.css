@@ -981,3 +981,358 @@
     aspect-ratio: 4 / 3;
   }
 }
+
+/* ==========================================================================
+   Vieninga ir subalansuota tipografijos bei tarpų sistema
+   ========================================================================== */
+
+/* --- Teksto dydžiai (kompiuteris / planšetė) --- */
+body {
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.eyebrow {
+  font-size: 0.8125rem;
+  letter-spacing: 0.08em;
+  margin-bottom: 12px;
+}
+
+.hero-copy .eyebrow {
+  margin-bottom: 12px;
+}
+
+.hero-copy h1 {
+  font-size: clamp(2rem, 3.6vw, 2.85rem);
+  line-height: 1.14;
+  letter-spacing: -0.025em;
+  margin-bottom: 16px;
+}
+
+.page-hero h1 {
+  font-size: clamp(1.85rem, 3vw, 2.4rem);
+  line-height: 1.16;
+  letter-spacing: -0.022em;
+  margin-bottom: 14px;
+}
+
+.section-header h2,
+.split-section h2 {
+  font-size: clamp(1.6rem, 2.5vw, 2.1rem) !important;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  margin-bottom: 14px !important;
+}
+
+.hero-lead {
+  font-size: 1.0625rem;
+  line-height: 1.62;
+  margin-bottom: 28px;
+}
+
+.page-hero p,
+.section-header p,
+.split-section p {
+  font-size: 1rem !important;
+  line-height: 1.62 !important;
+}
+
+.service-card h3,
+.benefit-card h3,
+.equip-item h3,
+.step-card h3,
+.compare-card h4,
+.contact-info-card h3 {
+  font-size: 1.125rem;
+  line-height: 1.3;
+  margin-bottom: 8px;
+}
+
+.package-card h3 {
+  font-size: 1.25rem;
+  line-height: 1.28;
+  margin-bottom: 10px;
+}
+
+.service-card p,
+.benefit-card p,
+.equip-item p,
+.step-card p,
+.package-card ul li,
+.compare-card ul li,
+.check-list li,
+.faq-item__content {
+  font-size: 0.9375rem;
+  line-height: 1.58;
+}
+
+.faq-item summary {
+  font-size: 1rem;
+  line-height: 1.4;
+  padding: 18px 22px;
+}
+
+.service-card__tag,
+.package-card__kicker,
+.benefit-num,
+.equip-item__num {
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+}
+
+.hero-step__text strong,
+.hero-float-card strong,
+.quick-route strong {
+  font-size: 0.9375rem;
+  line-height: 1.28;
+}
+
+.hero-step__text span,
+.hero-float-card span,
+.quick-route span,
+.package-card__sub,
+.swatch-item span,
+.form-field small,
+.calc-note,
+.swatch-disclaimer {
+  font-size: 0.84rem;
+  line-height: 1.42;
+}
+
+.btn {
+  font-size: 0.9375rem;
+  padding: 12px 22px;
+}
+
+.btn--sm {
+  font-size: 0.875rem;
+  padding: 9px 18px;
+}
+
+.btn--lg {
+  font-size: 1rem;
+  padding: 14px 26px;
+}
+
+.calc-result__price {
+  font-size: clamp(1.9rem, 3vw, 2.35rem);
+}
+
+/* --- Subalansuoti tarpai (kompiuteris) --- */
+.container {
+  padding: 0 24px;
+}
+
+.hero {
+  padding: 56px 0 64px;
+}
+
+.hero-actions {
+  gap: 12px;
+  margin-bottom: 28px;
+}
+
+.hero-grid {
+  gap: 48px;
+}
+
+.quick-routes {
+  padding: 24px 0;
+}
+
+.quick-routes__grid {
+  gap: 16px;
+}
+
+.page-hero {
+  padding: 48px 0;
+}
+
+.section {
+  padding: 72px 0;
+}
+
+.section-header {
+  margin-bottom: 40px;
+}
+
+.split-section {
+  gap: 48px;
+}
+
+.services-grid,
+.benefits-grid,
+.steps-grid,
+.equipment-grid,
+.packages-grid,
+.compare-grid {
+  gap: 24px;
+}
+
+.service-card__body,
+.benefit-card,
+.equip-item,
+.step-card {
+  padding: 24px;
+}
+
+.package-card,
+.compare-card,
+.contact-info-card,
+.contact-form-card {
+  padding: 28px;
+}
+
+.calc-wrapper {
+  padding: 32px;
+  gap: 28px;
+}
+
+.calc-result {
+  padding: 28px;
+}
+
+.contact-grid {
+  gap: 36px;
+}
+
+.hero-steps {
+  gap: 12px;
+}
+
+.hero-step {
+  padding: 14px;
+  gap: 12px;
+}
+
+.benefits-grid {
+  margin-bottom: 28px;
+}
+
+.check-list {
+  margin: 20px 0 26px;
+  gap: 12px;
+}
+
+/* --- Planšetė (<= 900px) --- */
+@media (max-width: 900px) {
+  .hero {
+    padding: 40px 0 48px;
+  }
+
+  .page-hero {
+    padding: 36px 0;
+  }
+
+  .section {
+    padding: 56px 0;
+  }
+
+  .section-header {
+    margin-bottom: 32px;
+  }
+
+  .hero-grid,
+  .split-section,
+  .contact-grid {
+    gap: 32px;
+  }
+}
+
+/* --- Telefonas (<= 600px) --- */
+@media (max-width: 600px) {
+  .container {
+    padding: 0 20px;
+  }
+
+  .hero {
+    padding: 28px 0 36px;
+  }
+
+  .hero-copy h1 {
+    font-size: 1.85rem;
+    line-height: 1.16;
+    margin-bottom: 12px;
+  }
+
+  .hero-lead {
+    font-size: 0.975rem;
+    line-height: 1.58;
+    margin-bottom: 20px;
+  }
+
+  .hero-actions {
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+
+  .hero-step {
+    padding: 12px 14px;
+    gap: 12px;
+  }
+
+  .page-hero {
+    padding: 32px 0;
+  }
+
+  .page-hero h1 {
+    font-size: 1.7rem;
+  }
+
+  .section {
+    padding: 48px 0;
+  }
+
+  .section-header {
+    margin-bottom: 28px;
+  }
+
+  .section-header h2,
+  .split-section h2 {
+    font-size: 1.5rem !important;
+    margin-bottom: 10px !important;
+  }
+
+  .services-grid,
+  .benefits-grid,
+  .steps-grid,
+  .equipment-grid,
+  .packages-grid,
+  .compare-grid,
+  .quick-routes__grid {
+    gap: 16px;
+  }
+
+  .service-card__body,
+  .benefit-card,
+  .equip-item,
+  .step-card,
+  .package-card,
+  .compare-card,
+  .contact-info-card,
+  .contact-form-card {
+    padding: 20px;
+  }
+
+  .calc-wrapper {
+    padding: 20px;
+    gap: 20px;
+  }
+
+  .calc-result {
+    padding: 22px 20px;
+  }
+
+  .calc-result__price {
+    font-size: 1.75rem;
+  }
+
+  .faq-item summary {
+    font-size: 0.95rem;
+    padding: 16px 18px;
+  }
+
+  .faq-item__content {
+    padding: 0 18px 18px;
+  }
+}
