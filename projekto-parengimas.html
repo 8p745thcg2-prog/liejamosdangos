@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Projekto parengimas pirkimams | Automatinė specifikacijos rengyklė</title>
+  <meta name="description" content="Suveskite liejamos dangos plotą, kritimo aukštį ir pagrindą – iškart sugeneruokite preliminarios techninės specifikacijos juodraštį pirkimams, apklausai arba biudžetui.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/modern.css">
+  <link rel="icon" type="image/png" href="assets/logo.png">
+</head>
+<body>
+  <div class="brand-stripe" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-link" aria-label="Pradinis puslapis">
+        <img src="assets/logo.png" alt="Liejamų dangų logotipas" class="brand-logo">
+        <div class="brand-text">
+          <span class="brand-name">Liejamos dangos</span>
+          <span class="brand-sub">ir žaidimų aikštelių įranga</span>
+        </div>
+      </a>
+
+      <nav class="main-nav" aria-label="Pagrindinė navigacija">
+        <a href="index.html">Pradinis</a>
+        <a href="epdm-danga.html">EPDM danga</a>
+        <a href="zaidimu-iranga.html">Žaidimų įranga</a>
+        <a href="projekto-parengimas.html" class="is-active">Projektas pirkimams</a>
+        <a href="ugdymo-istaigoms.html">Ugdymo įstaigoms</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="index.html#uzklausa" class="btn btn--primary btn--sm">Gauti sąmatą</a>
+        <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mobileMenu" aria-label="Atidaryti meniu">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="index.html">Pradinis</a>
+      <a href="epdm-danga.html">EPDM ir SBR danga</a>
+      <a href="zaidimu-iranga.html">Žaidimų aikštelių įranga</a>
+      <a href="projekto-parengimas.html">Projektas pirkimams</a>
+      <a href="index.html#skaiciuokle">Skaičiuoklė</a>
+      <a href="ugdymo-istaigoms.html">Ugdymo įstaigoms</a>
+      <a href="index.html#uzklausa" class="btn btn--primary" style="margin-top: 6px;">Gauti sąmatą</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <div class="breadcrumbs">
+          <a href="index.html">Pradinis</a> <span>/</span> <span>Projekto parengimas pirkimams</span>
+        </div>
+        <h1>Projekto ir dokumentų parengimas pirkimams</h1>
+        <p>Ruošiame dokumentus apklausoms ir viešiesiems pirkimams. Suveskite pagrindinius dangos duomenis ir iškart sugeneruokite preliminarią suvestinę, o galutiniams dokumentams patikslinti atsiųskite aikštelės nuotrauką arba planą.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="gen-grid">
+          <!-- Kairė pusė: įvedimo forma -->
+          <div class="gen-form-card">
+            <div class="form-card-head">
+              <strong>1. Suveskite aikštelės duomenis</strong>
+              <span>Šiuo metu generuojama liejamos dangos specifikacija. Vaikų žaidimų įrangą pridėsime vėliau pagal poreikį.</span>
+            </div>
+
+            <form id="specGenForm" class="form-stack" novalidate>
+              <div class="form-row-2">
+                <div class="form-field">
+                  <label for="genOrgType">Užsakovo tipas</label>
+                  <select id="genOrgType" class="select">
+                    <option value="Vaikų darželis / lopšelis">Vaikų darželis / lopšelis</option>
+                    <option value="Mokykla / gimnazija">Mokykla / gimnazija</option>
+                    <option value="Seniūnija / savivaldybė">Seniūnija / savivaldybė</option>
+                    <option value="Daugiabučio bendrija">Daugiabučio bendrija</option>
+                    <option value="Privatus objektas">Privatus objektas</option>
+                  </select>
+                </div>
+                <div class="form-field">
+                  <label for="genCity">Miestas / rajonas *</label>
+                  <input type="text" id="genCity" class="input" placeholder="Pvz., Šiaulių r." required>
+                </div>
+              </div>
+
+              <div class="form-row-2">
+                <div class="form-field">
+                  <label for="genPurpose">Aikštelės paskirtis</label>
+                  <select id="genPurpose" class="select">
+                    <option value="playground">Vaikų žaidimų aikštelė</option>
+                    <option value="sport">Lauko sporto aikštelė</option>
+                    <option value="universal">Universali laisvalaikio zona</option>
+                  </select>
+                </div>
+                <div class="form-field">
+                  <label for="genArea">Dangos plotas (m²) *</label>
+                  <input type="number" id="genArea" class="input" min="10" max="5000" value="100" required>
+                </div>
+              </div>
+
+              <div class="form-row-2">
+                <div class="form-field">
+                  <label for="genHic">Didžiausias kritimo aukštis (HIC)</label>
+                  <select id="genHic" class="select">
+                    <option value="0.6" data-thickness="15">Iki 0,6 m (arba sporto zona)</option>
+                    <option value="1.0" data-thickness="30">Iki 1,0 m</option>
+                    <option value="1.3" data-thickness="40" selected>Iki 1,3 m</option>
+                    <option value="1.6" data-thickness="50">Iki 1,5 – 1,7 m</option>
+                    <option value="2.0" data-thickness="65">1,8 m ir daugiau</option>
+                  </select>
+                </div>
+                <div class="form-field">
+                  <label for="genSystem">Dangos sistema</label>
+                  <select id="genSystem" class="select">
+                    <option value="epdm" data-rate="82">EPDM (spalvotas viršutinis sluoksnis)</option>
+                    <option value="sbr" data-rate="62">SBR + EPDM (dviejų sluoksnių sistema)</option>
+                    <option value="sport" data-rate="58">Sportinė liejama danga</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-row-2">
+                <div class="form-field">
+                  <label for="genBase">Esamas pagrindas</label>
+                  <select id="genBase" class="select">
+                    <option value="Asfalto pagrindas (esamas)">Asfaltas (jau įrengtas)</option>
+                    <option value="Betono pagrindas (esamas)">Betonas (jau įrengtas)</option>
+                    <option value="Sutankintos skaldos pagrindas">Sutankinta skalda</option>
+                    <option value="Pagrindą reikia įrengti papildomai">Pagrindas dar neparuoštas</option>
+                  </select>
+                </div>
+                <div class="form-field">
+                  <label for="genColor">Pageidaujama spalva</label>
+                  <select id="genColor" class="select">
+                    <option value="Miško žalia">Miško žalia</option>
+                    <option value="Bordo">Bordo</option>
+                    <option value="Grafitinė">Grafitinė</option>
+                    <option value="Terakota">Terakota</option>
+                    <option value="Smėlio">Smėlio</option>
+                    <option value="Mėlyna">Mėlyna</option>
+                    <option value="Spalvų derinys (2–3 spalvos)">Spalvų derinys (2–3 spalvos)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="gen-divider">
+                <span>2. Kontaktai dokumentui atrakinti</span>
+              </div>
+
+              <div class="form-field">
+                <label for="genEmail">El. paštas *</label>
+                <input type="email" id="genEmail" class="input" placeholder="vardas@istaiga.lt" required>
+                <small>Įvedus el. paštą, iškart atrakinamas pilnas specifikacijos dokumentas ir parsisiuntimo mygtukai.</small>
+              </div>
+
+              <div class="form-row-2">
+                <div class="form-field">
+                  <label for="genOrgName">Įstaigos pavadinimas (nebūtina)</label>
+                  <input type="text" id="genOrgName" class="input" placeholder="Pvz., Lopšelis-darželis">
+                </div>
+                <div class="form-field">
+                  <label for="genPhone">Telefonas (nebūtina)</label>
+                  <input type="tel" id="genPhone" class="input" placeholder="+370 6XX XXXXX">
+                </div>
+              </div>
+
+              <div class="form-field">
+                <label for="genNotes">Papildomos pastabos (nebūtina)</label>
+                <textarea id="genNotes" class="textarea" style="min-height: 92px;" placeholder="Pvz., pageidaujamas darbų laikotarpis, ar reikia senos dangos demontavimo, bordiūrų ir pan."></textarea>
+              </div>
+
+              <button type="submit" class="btn btn--primary btn--lg" style="width: 100%;">
+                Generuoti projekto dokumentą
+              </button>
+              <div id="genError" class="form-status" role="alert"></div>
+            </form>
+          </div>
+
+          <!-- Dešinė pusė: gyva santrauka ir sugeneruotas dokumentas -->
+          <div class="gen-output-col">
+            <div class="gen-summary-card">
+              <div class="calc-result__label">Preliminari suvestinė</div>
+              <div class="gen-metrics">
+                <div class="gen-metric">
+                  <span>Rekomenduojamas storis</span>
+                  <strong id="genMetricThickness">40 mm</strong>
+                </div>
+                <div class="gen-metric">
+                  <span>Plotas</span>
+                  <strong id="genMetricArea">100 m²</strong>
+                </div>
+                <div class="gen-metric">
+                  <span>Standartai</span>
+                  <strong id="genMetricStandards">EN 1177 / HN 131:2015</strong>
+                </div>
+                <div class="gen-metric">
+                  <span>Orientacinis biudžetas</span>
+                  <strong id="genMetricBudget">8 800 – 10 800 €</strong>
+                </div>
+              </div>
+              <p class="calc-note">Kainos orientacinės (be PVM), skirtos pirminiam biudžeto įvertinimui. Prieš pirkimą specifikaciją visada rekomenduojame patikslinti pagal realų objektą.</p>
+            </div>
+
+            <div class="gen-doc-card" id="genDocCard">
+              <div class="gen-doc-head">
+                <div>
+                  <strong>Techninės specifikacijos juodraštis</strong>
+                  <span id="genDocStatusText">Užpildykite laukus ir įveskite el. paštą, kad sugeneruotumėte pilną dokumentą.</span>
+                </div>
+              </div>
+
+              <div id="genDocContent" class="gen-doc-preview is-locked" aria-live="polite">
+                <div class="gen-doc-placeholder">
+                  <h3>Kaip atrodo sugeneruotas dokumentas?</h3>
+                  <ul>
+                    <li>Pirkimo objekto aprašymas ir plotas</li>
+                    <li>Rekomenduojamas dangos storis pagal HIC ir EN 1177</li>
+                    <li>Medžiagų, pagrindo ir vandens laidumo reikalavimai</li>
+                    <li>Darbų atlikimo sąlygos ir reikalaujami dokumentai</li>
+                    <li>Preliminari biudžeto eilutė planavimui</li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="gen-actions" id="genActions" hidden>
+                <button type="button" class="btn btn--primary" id="genDownloadDoc">Atsisiųsti Word (.doc)</button>
+                <button type="button" class="btn btn--outline" id="genPrintPdf">Spausdinti / PDF</button>
+                <button type="button" class="btn btn--outline" id="genCopyText">Kopijuoti tekstą</button>
+              </div>
+              <div id="genSuccessNotice" class="form-status form-status--success" role="status"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--alt">
+      <div class="container">
+        <div class="section-header section-header--center">
+          <span class="eyebrow">Reikia pilno paketo?</span>
+          <h2>Galime parengti ir individualų pirkimo paketą</h2>
+          <p>Automatinė specifikacija tinka greitam startui ir biudžetui. Jei reikia pilno dokumento su vaikų žaidimų įranga, saugos zonomis ir detalia sąmata – susisiekite.</p>
+        </div>
+        <div style="text-align: center;">
+          <a href="index.html#uzklausa" class="btn btn--burgundy btn--lg">Kreiptis dėl individualaus parengimo</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">
+            <div class="footer-brand-badge">
+              <img src="assets/logo.png" alt="Liejamų dangų logotipas">
+            </div>
+          </div>
+          <p style="font-size: 0.9rem; max-width: 300px; color: #b7c2c7;">
+            Liejamos EPDM ir SBR dangos, vaikų žaidimų aikštelių įranga ir projekto parengimas pirkimams visoje Lietuvoje.
+          </p>
+        </div>
+        <div class="footer-col">
+          <h4>Paslaugos</h4>
+          <ul>
+            <li><a href="epdm-danga.html">Liejama EPDM / SBR danga</a></li>
+            <li><a href="zaidimu-iranga.html">Žaidimų aikštelių įranga</a></li>
+            <li><a href="projekto-parengimas.html">Projektas pirkimams</a></li>
+            <li><a href="ugdymo-istaigoms.html">Ugdymo įstaigoms</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Įrankiai</h4>
+          <ul>
+            <li><a href="index.html#skaiciuokle">Skaičiuoklė</a></li>
+            <li><a href="projekto-parengimas.html">Specifikacijos rengyklė</a></li>
+            <li><a href="index.html#uzklausa">Gauti sąmatą</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Kontaktai</h4>
+          <ul>
+            <li><a href="tel:+37064111306">+370 641 11306</a></li>
+            <li><a href="mailto:info@liejamosdangos.lt">info@liejamosdangos.lt</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Liejamos dangos ir vaikų žaidimų aikštelių įranga</span>
+        <span>Bandomoji versija</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/generator.js"></script>
+</body>
+</html>
