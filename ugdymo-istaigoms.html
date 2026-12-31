@@ -21,7 +21,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css?v=20270101">
-  <link rel="stylesheet" href="css/modern.css?v=20270101">
+  <link rel="stylesheet" href="css/modern.css?v=20270102">
   <link rel="icon" type="image/png" href="assets/logo.png">
 </head>
 <body>
@@ -159,6 +159,88 @@
         </div>
       </div>
     </section>
+
+    <section class="section section--alt" id="kontrolinis-sarasas">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Prieš pradedant pirkimą</span>
+          <h2>Pirkimo ir apklausos kontrolinis sąrašas</h2>
+          <p>Pasitikrinkite, ar nieko nepamiršote prieš skelbdami apklausą ar viešąjį pirkimą. Galite pažymėti jau atliktus punktus arba atsispausdinti sąrašą.</p>
+        </div>
+
+        <div class="checklist-card" id="procChecklist">
+          <div class="checklist-top">
+            <div class="checklist-progress-text">
+              <strong id="clCount">0 / 8</strong>
+              <span id="clStatus">pažymėta punktų</span>
+            </div>
+            <div class="checklist-actions">
+              <button type="button" class="btn btn--outline btn--sm" id="clReset">Išvalyti</button>
+              <button type="button" class="btn btn--outline btn--sm" id="clPrint">Spausdinti sąrašą</button>
+            </div>
+          </div>
+          <div class="checklist-bar" aria-hidden="true">
+            <div class="checklist-bar__fill" id="clFill"></div>
+          </div>
+
+          <ul class="checklist-items">
+            <li>
+              <label class="cl-row">
+                <input type="checkbox" class="cl-box">
+                <span><strong>Aikštelės plotas ir nuotraukos:</strong> išmatuotas ilgis ir plotis, padarytos esamos situacijos nuotraukos (įskaitant privažiavimą technikai).</span>
+              </label>
+            </li>
+            <li>
+              <label class="cl-row">
+                <input type="checkbox" class="cl-box">
+                <span><strong>Atstumai pagal HN 131:2023:</strong> patikrinta, kad iki konteinerių, gatvių ar parkavimo būtų ne mažiau kaip 10 m; arčiau nei 20 m nuo važiuojamosios dalies numatyta tvora ar gyvatvorė.</span>
+              </label>
+            </li>
+            <li>
+              <label class="cl-row">
+                <input type="checkbox" class="cl-box">
+                <span><strong>Pagrindo sprendimas:</strong> nuspręsta, koks bus pagrindas (asfaltas, betonas ar sutankinta skalda) ir ar pagrindo paruošimo darbai įtraukti į tą patį pirkimą.</span>
+              </label>
+            </li>
+            <li>
+              <label class="cl-row">
+                <input type="checkbox" class="cl-box">
+                <span><strong>Įranga ir saugos zonos:</strong> parinkti įrenginiai pagal vaikų amžiaus grupę ir patikrinta, ar jų saugos zonos telpa turimame plote.</span>
+              </label>
+            </li>
+            <li>
+              <label class="cl-row">
+                <input type="checkbox" class="cl-box">
+                <span><strong>HIC kritimo aukštis ir storis:</strong> nustatytas didžiausias įrenginių kritimo aukštis (viešose aikštelėse maks. 3,0 m) ir atitinkamas apsauginės dangos storis.</span>
+              </label>
+            </li>
+            <li>
+              <label class="cl-row">
+                <input type="checkbox" class="cl-box">
+                <span><strong>Dangos tipas ir spalvos:</strong> specifikacijoje aiškiai nurodyta vandeniui laidi ar nelaidi sistema, spalvų grupė bei raštų poreikis.</span>
+              </label>
+            </li>
+            <li>
+              <label class="cl-row">
+                <input type="checkbox" class="cl-box">
+                <span><strong>Dokumentai lietuvių kalba:</strong> įtrauktas reikalavimas pateikti atitikties sertifikatus / deklaracijas ir eksploatacijos instrukcijas lietuvių kalba.</span>
+              </label>
+            </li>
+            <li>
+              <label class="cl-row">
+                <input type="checkbox" class="cl-box">
+                <span><strong>Priežiūros ir patikrų planas:</strong> numatyta kassavaitinė apžiūra, ketvirtinė eksploatacinė patikra ir kasmetinė akredituotos A tipo įstaigos kontrolė.</span>
+              </label>
+            </li>
+          </ul>
+
+          <div class="checklist-footer">
+            <span>Reikia pagalbos parengti tvarkingą specifikaciją pirkimui?</span>
+            <a href="projekto-parengimas.html" class="btn btn--primary btn--sm">Rengti specifikaciją &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">
@@ -207,5 +289,6 @@
   </footer>
 
   <script src="js/main.js?v=20270101"></script>
+  <script src="js/epdm-tools.js?v=20270102"></script>
 </body>
 </html>

@@ -264,4 +264,56 @@
   }
 })();
 
+/* Pirkimo ir apklausos kontrolinis sąrašas (ugdymo-istaigoms.html) */
+(function () {
+  var wrap = document.getElementById('procChecklist');
+  if (!wrap) return;
+
+  var boxes = wrap.querySelectorAll('.cl-box');
+  var countEl = document.getElementById('clCount');
+  var statusEl = document.getElementById('clStatus');
+  var fillEl = document.getElementById('clFill');
+  var resetBtn = document.getElementById('clReset');
+  var printBtn = document.getElementById('clPrint');
+  var total = boxes.length;
+
+  function update() {
+    var done = 0;
+    boxes.forEach(function (box) {
+      var row = box.closest('.cl-row');
+      if (box.checked) done += 1;
+      if (row) row.classList.toggle('is-done', box.checked);
+    });
+    if (countEl) countEl.textContent = done + ' / ' + total;
+    if (statusEl) {
+      statusEl.textContent = done === total
+        ? 'viskas paruošta pirkimui'
+        : 'pažymėta punktų';
+    }
+    if (fillEl) {
+      fillEl.style.width = total > 0 ? Math.round((done / total) * 100) + '%' : '0%';
+    }
+  }
+
+  boxes.forEach(function (box) {
+    box.addEventListener('change', update);
+  });
+
+  if (resetBtn) {
+    resetBtn.addEventListener('click', function () {
+      boxes.forEach(function (b) { b.checked = false; });
+      update();
+    });
+  }
+
+  if (printBtn) {
+    printBtn.addEventListener('click', function () {
+      window.print();
+    });
+  }
+
+  update();
+})();
+
+
 
