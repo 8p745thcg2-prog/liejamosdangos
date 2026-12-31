@@ -58,10 +58,9 @@
   var combiner = document.getElementById('colorCombiner');
   if (!combiner) return;
 
-  var stage = document.getElementById('ccStage');
-  var layerPrimary = document.getElementById('ccLayerPrimary');
-  var layerAccent = document.getElementById('ccLayerAccent');
-  var layerAccent2 = document.getElementById('ccLayerAccent2');
+  var primaryImg = document.getElementById('epdmPrimaryImg');
+  var accentImg = document.getElementById('epdmAccentImg');
+  var patGroups = combiner.querySelectorAll('.cc-pat-group');
   var patternLabel = document.getElementById('ccPatternLabel');
   var comboName = document.getElementById('ccComboName');
   var tierBadge = document.getElementById('ccTierBadge');
@@ -82,18 +81,19 @@
   function updateUI() {
     var isSingle = state.pattern === 'single';
 
-    if (stage) {
-      stage.className = 'cc-stage pattern-' + state.pattern;
+    if (primaryImg) {
+      primaryImg.setAttribute('href', state.primary.img);
+      primaryImg.setAttributeNS('http://www.w3.org/1999/xlink', 'xlink:href', state.primary.img);
     }
-    if (layerPrimary) {
-      layerPrimary.style.backgroundImage = "url('" + state.primary.img + "')";
+    if (accentImg) {
+      accentImg.setAttribute('href', state.accent.img);
+      accentImg.setAttributeNS('http://www.w3.org/1999/xlink', 'xlink:href', state.accent.img);
     }
-    if (layerAccent) {
-      layerAccent.style.backgroundImage = "url('" + state.accent.img + "')";
-    }
-    if (layerAccent2) {
-      layerAccent2.style.backgroundImage = "url('" + state.accent.img + "')";
-    }
+
+    patGroups.forEach(function (g) {
+      g.classList.toggle('is-active', g.getAttribute('data-pat') === state.pattern);
+    });
+
     if (patternLabel) {
       patternLabel.textContent = state.patternLabel;
     }

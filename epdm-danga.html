@@ -237,132 +237,217 @@
           <p style="max-width: 680px;">Išbandykite realių granulių tekstūrų derinius ir raštus. Atkreipkite dėmesį: <strong>nuo pasirinktos spalvos ir rašto sudėtingumo labai priklauso galutinė dangos kaina</strong>.</p>
 
           <div class="color-combiner" id="colorCombiner">
-            <div class="cc-preview-col">
-              <div class="cc-stage pattern-single" id="ccStage" role="img" aria-label="Pasirinkto EPDM spalvų derinio ir rašto vizualizacija">
-                <div class="cc-layer-primary" id="ccLayerPrimary" style="background-image: url('assets/swatches/epdm-green.jpg');"></div>
-                <div class="cc-layer-accent" id="ccLayerAccent" style="background-image: url('assets/swatches/epdm-terracotta.jpg');"></div>
-                <div class="cc-layer-accent-2" id="ccLayerAccent2" style="background-image: url('assets/swatches/epdm-terracotta.jpg');"></div>
+            <div class="cc-stage-wrap">
+              <div class="cc-stage" id="ccStage" role="img" aria-label="Pasirinkto EPDM spalvų derinio ir rašto vizualizacija">
+                <svg class="cc-svg" id="ccSvg" viewBox="0 0 1000 562" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+                  <defs>
+                    <pattern id="epdmPrimaryPat" patternUnits="userSpaceOnUse" width="140" height="140">
+                      <image id="epdmPrimaryImg" href="assets/swatches/epdm-green.jpg" x="0" y="0" width="140" height="140" preserveAspectRatio="xMidYMid slice" />
+                    </pattern>
+                    <pattern id="epdmAccentPat" patternUnits="userSpaceOnUse" width="140" height="140">
+                      <image id="epdmAccentImg" href="assets/swatches/epdm-terracotta.jpg" x="0" y="0" width="140" height="140" preserveAspectRatio="xMidYMid slice" />
+                    </pattern>
+                  </defs>
+
+                  <!-- Pagrindinė spalva -->
+                  <rect x="0" y="0" width="1000" height="562" fill="url(#epdmPrimaryPat)" />
+
+                  <!-- Raštai (rodomas vienas aktyvus <g>) -->
+                  <g class="cc-pat-group is-active" data-pat="single"></g>
+
+                  <g class="cc-pat-group" data-pat="waves">
+                    <path d="M 0 365 C 210 270, 340 445, 560 355 C 760 275, 860 390, 1000 325 L 1000 562 L 0 562 Z" fill="url(#epdmAccentPat)" />
+                    <path d="M 0 110 C 180 185, 360 30, 590 120 C 770 190, 880 85, 1000 130 L 1000 0 L 0 0 Z" fill="url(#epdmAccentPat)" />
+                  </g>
+
+                  <g class="cc-pat-group" data-pat="zones">
+                    <path d="M 540 0 C 440 165, 600 365, 470 562 L 1000 562 L 1000 0 Z" fill="url(#epdmAccentPat)" />
+                  </g>
+
+                  <g class="cc-pat-group" data-pat="border">
+                    <path fill-rule="evenodd" d="M 0 0 H 1000 V 562 H 0 Z M 78 68 H 922 V 494 H 78 Z" fill="url(#epdmAccentPat)" />
+                    <rect x="78" y="68" width="844" height="426" fill="none" stroke="rgba(255,255,255,0.38)" stroke-width="3" />
+                  </g>
+
+                  <g class="cc-pat-group" data-pat="circles">
+                    <circle cx="215" cy="195" r="108" fill="url(#epdmAccentPat)" stroke="rgba(255,255,255,0.35)" stroke-width="4" />
+                    <circle cx="515" cy="365" r="82" fill="url(#epdmAccentPat)" stroke="rgba(255,255,255,0.35)" stroke-width="4" />
+                    <circle cx="775" cy="190" r="126" fill="url(#epdmAccentPat)" stroke="rgba(255,255,255,0.35)" stroke-width="4" />
+                    <circle cx="270" cy="435" r="54" fill="url(#epdmAccentPat)" stroke="rgba(255,255,255,0.35)" stroke-width="3" />
+                  </g>
+
+                  <g class="cc-pat-group" data-pat="path">
+                    <path d="M -20 430 C 170 250, 320 490, 520 300 C 690 140, 840 310, 1020 155" fill="none" stroke="url(#epdmAccentPat)" stroke-width="118" stroke-linecap="round" />
+                    <path d="M -20 430 C 170 250, 320 490, 520 300 C 690 140, 840 310, 1020 155" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="124" stroke-linecap="round" />
+                    <path d="M -20 430 C 170 250, 320 490, 520 300 C 690 140, 840 310, 1020 155" fill="none" stroke="url(#epdmAccentPat)" stroke-width="112" stroke-linecap="round" />
+                  </g>
+
+                  <g class="cc-pat-group" data-pat="islands">
+                    <rect x="70" y="75" width="380" height="190" rx="44" fill="url(#epdmAccentPat)" stroke="rgba(255,255,255,0.32)" stroke-width="3" />
+                    <rect x="520" y="295" width="410" height="195" rx="44" fill="url(#epdmAccentPat)" stroke="rgba(255,255,255,0.32)" stroke-width="3" />
+                    <rect x="560" y="88" width="210" height="145" rx="34" fill="url(#epdmAccentPat)" stroke="rgba(255,255,255,0.32)" stroke-width="3" />
+                  </g>
+
+                  <g class="cc-pat-group" data-pat="hopscotch">
+                    <rect x="195" y="236" width="84" height="84" rx="14" fill="url(#epdmAccentPat)" stroke="rgba(255,255,255,0.45)" stroke-width="3" />
+                    <rect x="291" y="236" width="84" height="84" rx="14" fill="url(#epdmAccentPat)" stroke="rgba(255,255,255,0.45)" stroke-width="3" />
+                    <rect x="387" y="186" width="84" height="84" rx="14" fill="url(#epdmAccentPat)" stroke="rgba(255,255,255,0.45)" stroke-width="3" />
+                    <rect x="387" y="286" width="84" height="84" rx="14" fill="url(#epdmAccentPat)" stroke="rgba(255,255,255,0.45)" stroke-width="3" />
+                    <rect x="483" y="236" width="84" height="84" rx="14" fill="url(#epdmAccentPat)" stroke="rgba(255,255,255,0.45)" stroke-width="3" />
+                    <rect x="579" y="186" width="84" height="84" rx="14" fill="url(#epdmAccentPat)" stroke="rgba(255,255,255,0.45)" stroke-width="3" />
+                    <rect x="579" y="286" width="84" height="84" rx="14" fill="url(#epdmAccentPat)" stroke="rgba(255,255,255,0.45)" stroke-width="3" />
+                    <circle cx="745" cy="278" r="56" fill="url(#epdmAccentPat)" stroke="rgba(255,255,255,0.45)" stroke-width="3" />
+                  </g>
+
+                  <!-- Subtilus krašto rėmas vizualiam aiškumui -->
+                  <rect x="0" y="0" width="1000" height="562" fill="none" stroke="rgba(24,30,34,0.16)" stroke-width="2" />
+                </svg>
                 <div class="cc-stage-badge" id="ccPatternLabel">Viena spalva</div>
+                <div class="cc-stage-scale">Aikštelės vaizdas iš viršaus</div>
               </div>
 
-              <div class="cc-price-box" aria-live="polite">
-                <div class="cc-price-head">
-                  <div>
-                    <span class="cc-price-eyebrow">Pasirinktas derinys</span>
-                    <strong id="ccComboName">Miško žalia</strong>
+              <div class="cc-price-bar" aria-live="polite">
+                <div class="cc-price-bar__info">
+                  <span class="cc-price-eyebrow">Pasirinktas derinys</span>
+                  <strong id="ccComboName">Miško žalia</strong>
+                  <p class="cc-price-note" id="ccPriceNote">Viena standartinės kainos grupės spalva – racionaliausias variantas pagal biudžetą.</p>
+                </div>
+                <div class="cc-price-bar__side">
+                  <div class="cc-tier-row">
+                    <span class="cc-tier-badge cc-tier--low" id="ccTierBadge">Ekonomiškesnis</span>
+                    <div class="cc-meter" aria-hidden="true">
+                      <span class="cc-meter-seg is-active" id="ccSeg1"></span>
+                      <span class="cc-meter-seg" id="ccSeg2"></span>
+                      <span class="cc-meter-seg" id="ccSeg3"></span>
+                    </div>
                   </div>
-                  <span class="cc-tier-badge cc-tier--low" id="ccTierBadge">Ekonomiškesnis</span>
+                  <a href="index.html#uzklausa" class="btn btn--primary btn--sm" id="ccQuoteLink">Skaičiuoti su šiuo deriniu &rarr;</a>
                 </div>
-                <div class="cc-meter" aria-hidden="true">
-                  <span class="cc-meter-seg is-active" id="ccSeg1"></span>
-                  <span class="cc-meter-seg" id="ccSeg2"></span>
-                  <span class="cc-meter-seg" id="ccSeg3"></span>
-                </div>
-                <p class="cc-price-note" id="ccPriceNote">Viena standartinės kainos grupės spalva – racionaliausias variantas pagal biudžetą.</p>
-                <a href="index.html#uzklausa" class="btn btn--outline btn--sm" id="ccQuoteLink">Skaičiuoti su šiuo deriniu &rarr;</a>
               </div>
             </div>
 
-            <div class="cc-controls-col">
+            <div class="cc-controls-panel">
               <div class="cc-group">
-                <span class="cc-label">1. Pagrindinė spalva (fone)</span>
-                <div class="cc-swatches" role="group" aria-label="Pagrindinė spalva" data-target="primary">
-                  <button type="button" class="cc-swatch is-active" aria-pressed="true"
-                    data-name="Miško žalia" data-img="assets/swatches/epdm-green.jpg" data-tier="standard">
-                    <img src="assets/swatches/epdm-green.jpg" alt="" loading="lazy">
-                    <span>Miško žalia</span>
-                    <small>Standartinė</small>
-                  </button>
-                  <button type="button" class="cc-swatch" aria-pressed="false"
-                    data-name="Bordo" data-img="assets/swatches/epdm-burgundy.jpg" data-tier="standard">
-                    <img src="assets/swatches/epdm-burgundy.jpg" alt="" loading="lazy">
-                    <span>Bordo</span>
-                    <small>Standartinė</small>
-                  </button>
-                  <button type="button" class="cc-swatch" aria-pressed="false"
-                    data-name="Grafitinė" data-img="assets/swatches/epdm-charcoal.jpg" data-tier="standard">
-                    <img src="assets/swatches/epdm-charcoal.jpg" alt="" loading="lazy">
-                    <span>Grafitinė</span>
-                    <small>Standartinė</small>
-                  </button>
-                  <button type="button" class="cc-swatch" aria-pressed="false"
-                    data-name="Terakota" data-img="assets/swatches/epdm-terracotta.jpg" data-tier="standard">
-                    <img src="assets/swatches/epdm-terracotta.jpg" alt="" loading="lazy">
-                    <span>Terakota</span>
-                    <small>Standartinė</small>
-                  </button>
-                  <button type="button" class="cc-swatch" aria-pressed="false"
-                    data-name="Smėlio" data-img="assets/swatches/epdm-sand.jpg" data-tier="premium">
-                    <img src="assets/swatches/epdm-sand.jpg" alt="" loading="lazy">
-                    <span>Smėlio</span>
-                    <small class="is-premium">Brangesnė</small>
-                  </button>
-                  <button type="button" class="cc-swatch" aria-pressed="false"
-                    data-name="Mėlyna" data-img="assets/swatches/epdm-blue.jpg" data-tier="premium">
-                    <img src="assets/swatches/epdm-blue.jpg" alt="" loading="lazy">
-                    <span>Mėlyna</span>
-                    <small class="is-premium">Brangesnė</small>
-                  </button>
-                </div>
-              </div>
-
-              <div class="cc-group">
-                <span class="cc-label">2. Rašto pasirinkimas</span>
+                <span class="cc-label">1. Rašto pasirinkimas (8 variantai)</span>
                 <div class="cc-patterns" role="group" aria-label="Rašto tipas">
                   <button type="button" class="cc-pattern-btn is-active" aria-pressed="true" data-pattern="single" data-label="Viena spalva" data-cost="0">
-                    Viena spalva
+                    <svg viewBox="0 0 36 22" aria-hidden="true"><rect x="1" y="1" width="34" height="20" rx="3" fill="currentColor" opacity="0.22"/></svg>
+                    <span>Viena spalva</span>
                   </button>
-                  <button type="button" class="cc-pattern-btn" aria-pressed="false" data-pattern="zones" data-label="Zonos / bangos" data-cost="1">
-                    Zonos / bangos
+                  <button type="button" class="cc-pattern-btn" aria-pressed="false" data-pattern="waves" data-label="Bangos" data-cost="1">
+                    <svg viewBox="0 0 36 22" aria-hidden="true"><rect x="1" y="1" width="34" height="20" rx="3" fill="currentColor" opacity="0.16"/><path d="M1 14 C10 9, 18 18, 35 12 V21 H1 Z" fill="currentColor" opacity="0.65"/><path d="M1 6 C12 10, 24 2, 35 7 V1 H1 Z" fill="currentColor" opacity="0.65"/></svg>
+                    <span>Bangos</span>
+                  </button>
+                  <button type="button" class="cc-pattern-btn" aria-pressed="false" data-pattern="zones" data-label="Dvi zonos" data-cost="1">
+                    <svg viewBox="0 0 36 22" aria-hidden="true"><rect x="1" y="1" width="34" height="20" rx="3" fill="currentColor" opacity="0.16"/><path d="M19 1 C15 8, 22 14, 16 21 H35 V1 Z" fill="currentColor" opacity="0.65"/></svg>
+                    <span>Dvi zonos</span>
                   </button>
                   <button type="button" class="cc-pattern-btn" aria-pressed="false" data-pattern="border" data-label="Apvadas / rėmelis" data-cost="1">
-                    Apvadas / rėmelis
+                    <svg viewBox="0 0 36 22" aria-hidden="true"><rect x="1" y="1" width="34" height="20" rx="3" fill="currentColor" opacity="0.65"/><rect x="6" y="5" width="24" height="12" rx="1.5" fill="var(--surface)"/></svg>
+                    <span>Apvadas</span>
                   </button>
-                  <button type="button" class="cc-pattern-btn" aria-pressed="false" data-pattern="circles" data-label="Apskritimai / akcentai" data-cost="2">
-                    Apskritimai
+                  <button type="button" class="cc-pattern-btn" aria-pressed="false" data-pattern="circles" data-label="Apskritimai" data-cost="2">
+                    <svg viewBox="0 0 36 22" aria-hidden="true"><rect x="1" y="1" width="34" height="20" rx="3" fill="currentColor" opacity="0.16"/><circle cx="10" cy="8" r="4" fill="currentColor" opacity="0.68"/><circle cx="19" cy="14" r="3" fill="currentColor" opacity="0.68"/><circle cx="28" cy="8" r="4.5" fill="currentColor" opacity="0.68"/></svg>
+                    <span>Apskritimai</span>
+                  </button>
+                  <button type="button" class="cc-pattern-btn" aria-pressed="false" data-pattern="path" data-label="Takas / juosta" data-cost="1">
+                    <svg viewBox="0 0 36 22" aria-hidden="true"><rect x="1" y="1" width="34" height="20" rx="3" fill="currentColor" opacity="0.16"/><path d="M2 16 C10 8, 18 19, 34 6" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" opacity="0.7"/></svg>
+                    <span>Takas / juosta</span>
+                  </button>
+                  <button type="button" class="cc-pattern-btn" aria-pressed="false" data-pattern="islands" data-label="Geometrinės salos" data-cost="2">
+                    <svg viewBox="0 0 36 22" aria-hidden="true"><rect x="1" y="1" width="34" height="20" rx="3" fill="currentColor" opacity="0.16"/><rect x="4" y="4" width="13" height="7" rx="2" fill="currentColor" opacity="0.68"/><rect x="20" y="4" width="9" height="5" rx="2" fill="currentColor" opacity="0.68"/><rect x="18" y="12" width="14" height="6" rx="2" fill="currentColor" opacity="0.68"/></svg>
+                    <span>Salos</span>
+                  </button>
+                  <button type="button" class="cc-pattern-btn" aria-pressed="false" data-pattern="hopscotch" data-label="Žaidimas / klasė" data-cost="2">
+                    <svg viewBox="0 0 36 22" aria-hidden="true"><rect x="1" y="1" width="34" height="20" rx="3" fill="currentColor" opacity="0.16"/><rect x="7" y="9" width="4" height="4" rx="1" fill="currentColor" opacity="0.72"/><rect x="12" y="9" width="4" height="4" rx="1" fill="currentColor" opacity="0.72"/><rect x="17" y="6.5" width="4" height="4" rx="1" fill="currentColor" opacity="0.72"/><rect x="17" y="11.5" width="4" height="4" rx="1" fill="currentColor" opacity="0.72"/><circle cx="26.5" cy="11" r="3" fill="currentColor" opacity="0.72"/></svg>
+                    <span>Klasė / žaidimas</span>
                   </button>
                 </div>
               </div>
 
-              <div class="cc-group" id="ccAccentGroup">
-                <span class="cc-label">3. Akcento spalva (raštui)</span>
-                <div class="cc-swatches" role="group" aria-label="Akcento spalva" data-target="accent">
-                  <button type="button" class="cc-swatch" aria-pressed="false"
-                    data-name="Miško žalia" data-img="assets/swatches/epdm-green.jpg" data-tier="standard">
-                    <img src="assets/swatches/epdm-green.jpg" alt="" loading="lazy">
-                    <span>Miško žalia</span>
-                    <small>Standartinė</small>
-                  </button>
-                  <button type="button" class="cc-swatch" aria-pressed="false"
-                    data-name="Bordo" data-img="assets/swatches/epdm-burgundy.jpg" data-tier="standard">
-                    <img src="assets/swatches/epdm-burgundy.jpg" alt="" loading="lazy">
-                    <span>Bordo</span>
-                    <small>Standartinė</small>
-                  </button>
-                  <button type="button" class="cc-swatch" aria-pressed="false"
-                    data-name="Grafitinė" data-img="assets/swatches/epdm-charcoal.jpg" data-tier="standard">
-                    <img src="assets/swatches/epdm-charcoal.jpg" alt="" loading="lazy">
-                    <span>Grafitinė</span>
-                    <small>Standartinė</small>
-                  </button>
-                  <button type="button" class="cc-swatch is-active" aria-pressed="true"
-                    data-name="Terakota" data-img="assets/swatches/epdm-terracotta.jpg" data-tier="standard">
-                    <img src="assets/swatches/epdm-terracotta.jpg" alt="" loading="lazy">
-                    <span>Terakota</span>
-                    <small>Standartinė</small>
-                  </button>
-                  <button type="button" class="cc-swatch" aria-pressed="false"
-                    data-name="Smėlio" data-img="assets/swatches/epdm-sand.jpg" data-tier="premium">
-                    <img src="assets/swatches/epdm-sand.jpg" alt="" loading="lazy">
-                    <span>Smėlio</span>
-                    <small class="is-premium">Brangesnė</small>
-                  </button>
-                  <button type="button" class="cc-swatch" aria-pressed="false"
-                    data-name="Mėlyna" data-img="assets/swatches/epdm-blue.jpg" data-tier="premium">
-                    <img src="assets/swatches/epdm-blue.jpg" alt="" loading="lazy">
-                    <span>Mėlyna</span>
-                    <small class="is-premium">Brangesnė</small>
-                  </button>
+              <div class="cc-colors-row">
+                <div class="cc-group">
+                  <span class="cc-label">2. Pagrindinė spalva (fone)</span>
+                  <div class="cc-swatches" role="group" aria-label="Pagrindinė spalva" data-target="primary">
+                    <button type="button" class="cc-swatch is-active" aria-pressed="true"
+                      data-name="Miško žalia" data-img="assets/swatches/epdm-green.jpg" data-tier="standard">
+                      <img src="assets/swatches/epdm-green.jpg" alt="" loading="lazy">
+                      <span>Miško žalia</span>
+                      <small>Standartinė</small>
+                    </button>
+                    <button type="button" class="cc-swatch" aria-pressed="false"
+                      data-name="Bordo" data-img="assets/swatches/epdm-burgundy.jpg" data-tier="standard">
+                      <img src="assets/swatches/epdm-burgundy.jpg" alt="" loading="lazy">
+                      <span>Bordo</span>
+                      <small>Standartinė</small>
+                    </button>
+                    <button type="button" class="cc-swatch" aria-pressed="false"
+                      data-name="Grafitinė" data-img="assets/swatches/epdm-charcoal.jpg" data-tier="standard">
+                      <img src="assets/swatches/epdm-charcoal.jpg" alt="" loading="lazy">
+                      <span>Grafitinė</span>
+                      <small>Standartinė</small>
+                    </button>
+                    <button type="button" class="cc-swatch" aria-pressed="false"
+                      data-name="Terakota" data-img="assets/swatches/epdm-terracotta.jpg" data-tier="standard">
+                      <img src="assets/swatches/epdm-terracotta.jpg" alt="" loading="lazy">
+                      <span>Terakota</span>
+                      <small>Standartinė</small>
+                    </button>
+                    <button type="button" class="cc-swatch" aria-pressed="false"
+                      data-name="Smėlio" data-img="assets/swatches/epdm-sand.jpg" data-tier="premium">
+                      <img src="assets/swatches/epdm-sand.jpg" alt="" loading="lazy">
+                      <span>Smėlio</span>
+                      <small class="is-premium">Brangesnė</small>
+                    </button>
+                    <button type="button" class="cc-swatch" aria-pressed="false"
+                      data-name="Mėlyna" data-img="assets/swatches/epdm-blue.jpg" data-tier="premium">
+                      <img src="assets/swatches/epdm-blue.jpg" alt="" loading="lazy">
+                      <span>Mėlyna</span>
+                      <small class="is-premium">Brangesnė</small>
+                    </button>
+                  </div>
+                </div>
+
+                <div class="cc-group" id="ccAccentGroup">
+                  <span class="cc-label">3. Akcento spalva (raštui)</span>
+                  <div class="cc-swatches" role="group" aria-label="Akcento spalva" data-target="accent">
+                    <button type="button" class="cc-swatch" aria-pressed="false"
+                      data-name="Miško žalia" data-img="assets/swatches/epdm-green.jpg" data-tier="standard">
+                      <img src="assets/swatches/epdm-green.jpg" alt="" loading="lazy">
+                      <span>Miško žalia</span>
+                      <small>Standartinė</small>
+                    </button>
+                    <button type="button" class="cc-swatch" aria-pressed="false"
+                      data-name="Bordo" data-img="assets/swatches/epdm-burgundy.jpg" data-tier="standard">
+                      <img src="assets/swatches/epdm-burgundy.jpg" alt="" loading="lazy">
+                      <span>Bordo</span>
+                      <small>Standartinė</small>
+                    </button>
+                    <button type="button" class="cc-swatch" aria-pressed="false"
+                      data-name="Grafitinė" data-img="assets/swatches/epdm-charcoal.jpg" data-tier="standard">
+                      <img src="assets/swatches/epdm-charcoal.jpg" alt="" loading="lazy">
+                      <span>Grafitinė</span>
+                      <small>Standartinė</small>
+                    </button>
+                    <button type="button" class="cc-swatch is-active" aria-pressed="true"
+                      data-name="Terakota" data-img="assets/swatches/epdm-terracotta.jpg" data-tier="standard">
+                      <img src="assets/swatches/epdm-terracotta.jpg" alt="" loading="lazy">
+                      <span>Terakota</span>
+                      <small>Standartinė</small>
+                    </button>
+                    <button type="button" class="cc-swatch" aria-pressed="false"
+                      data-name="Smėlio" data-img="assets/swatches/epdm-sand.jpg" data-tier="premium">
+                      <img src="assets/swatches/epdm-sand.jpg" alt="" loading="lazy">
+                      <span>Smėlio</span>
+                      <small class="is-premium">Brangesnė</small>
+                    </button>
+                    <button type="button" class="cc-swatch" aria-pressed="false"
+                      data-name="Mėlyna" data-img="assets/swatches/epdm-blue.jpg" data-tier="premium">
+                      <img src="assets/swatches/epdm-blue.jpg" alt="" loading="lazy">
+                      <span>Mėlyna</span>
+                      <small class="is-premium">Brangesnė</small>
+                    </button>
+                  </div>
                 </div>
               </div>
             </div>
