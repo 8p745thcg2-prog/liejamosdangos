@@ -10,7 +10,7 @@ Gyva peržiūra: https://8p745thcg2-prog.github.io/liejamosdangos/
 - `projekto-parengimas.html` – preliminarios techninės specifikacijos ir biudžeto rengyklė pirkimams
 - `epdm-danga.html` – liejamos EPDM / SBR dangos, HIC storių lentelė ir realių granulių tekstūros
 - `zaidimu-iranga.html` – vaikų žaidimų aikštelių įrangos kategorijos
-- `ugdymo-istaigoms.html` – HN 131:2015 atmintinė ir pagrindo paruošimo gidas
+- `ugdymo-istaigoms.html` – HN 131:2023 atmintinė ir pagrindo paruošimo gidas
 - `privatumo-politika.html` – BDAR privatumo politika
 - `css/styles.css` ir `css/modern.css` – spalvų sistema ir responsyvūs stiliai
 - `js/main.js` – mobilus meniu, skaičiuoklė, scroll UI ir užklausos forma

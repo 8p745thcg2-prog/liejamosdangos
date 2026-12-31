@@ -93,11 +93,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const standards =
       purposeValue === "playground"
-        ? "EN 1177 / HN 131:2015"
+        ? "LST EN 1177:2018+A1:2024 / HN 131:2023"
         : purposeValue === "sport"
         ? "EN 14877"
         : purposeValue === "universal"
-        ? "EN 1177"
+        ? "LST EN 1177:2018+A1:2024"
         : "";
 
     return {
