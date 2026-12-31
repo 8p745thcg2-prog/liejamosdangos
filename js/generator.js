@@ -156,7 +156,13 @@ document.addEventListener("DOMContentLoaded", () => {
       v.systemValue === "sbr"
         ? `Dviejų sluoksnių sistema (apatinis amortizuojantis SBR gumos sluoksnis ir viršutinis spalvotas EPDM granulių sluoksnis su poliuretano rišikliu).`
         : v.systemValue === "sport"
-        ? `Vandeniui pralaidi sportinė liejama poliuretaninė / EPDM granulių sistema su galimybe sužymėti sporto linijas.`
+        ? `Vandeniui pralaidi sportinė liejama EPDM / SBR granulių sistema su galimybe sužymėti sporto linijas.`
+        : v.systemValue === "sport_spray"
+        ? `Dviejų sluoksnių purškiama sportinė sistema (elastingas SBR pagrindas ir purškiamas poliuretano bei smulkių EPDM granulių viršutinis sluoksnis).`
+        : v.systemValue === "sport_pur"
+        ? `Vandeniui nelaidi pilna poliuretaninė (PUR) sporto sistema su EPDM granulėmis, skirta intensyvioms aikštelėms ir bėgimo takams.`
+        : v.systemValue === "sport_acrylic"
+        ? `Kieta daugiasluoksnė akrilinė lauko sporto danga ant asfalto arba betono, pritaikyta teniso ir krepšinio aikštelėms.`
         : `Besiūlė, vandeniui pralaidi liejama EPDM granulių danga su poliuretano rišikliu.`;
 
     const plainLines = [
