@@ -75,9 +75,20 @@ document.addEventListener("DOMContentLoaded", () => {
     return { area, selectedSurfaceLabel, thicknessLabel, equipmentLabel, minTotal, maxTotal };
   }
 
+  function updateRangeTrack() {
+    if (!areaRange) return;
+    const min = Number(areaRange.min) || 0;
+    const max = Number(areaRange.max) || 500;
+    const val = Math.min(max, Math.max(min, Number(areaRange.value) || min));
+    const pct = ((val - min) / (max - min)) * 100;
+    areaRange.style.background =
+      `linear-gradient(90deg, #176639 0%, #176639 ${pct}%, #dde2df ${pct}%, #dde2df 100%)`;
+  }
+
   if (areaRange && areaInput) {
     areaRange.addEventListener("input", () => {
       areaInput.value = areaRange.value;
+      updateRangeTrack();
       updateCalculator();
     });
 
@@ -86,8 +97,43 @@ document.addEventListener("DOMContentLoaded", () => {
       if (val >= Number(areaRange.min) && val <= Number(areaRange.max)) {
         areaRange.value = String(val);
       }
+      updateRangeTrack();
       updateCalculator();
     });
+  }
+
+  updateRangeTrack();
+
+  // 4. Antraštės šešėlis slenkant puslapiu
+  const siteHeader = document.querySelector(".site-header");
+  if (siteHeader) {
+    const syncHeaderScroll = () => {
+      siteHeader.classList.toggle("is-scrolled", window.scrollY > 12);
+    };
+    window.addEventListener("scroll", syncHeaderScroll, { passive: true });
+    syncHeaderScroll();
+  }
+
+  // 5. Subtilus elementų atsiradimas slenkant
+  const revealTargets = document.querySelectorAll(
+    ".reveal, .service-card, .equip-item, .step-card, .package-card, .swatch-item"
+  );
+  if ("IntersectionObserver" in window && revealTargets.length) {
+    revealTargets.forEach((el) => el.classList.add("reveal"));
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.08, rootMargin: "0px 0px -24px 0px" }
+    );
+    revealTargets.forEach((el) => observer.observe(el));
+  } else {
+    revealTargets.forEach((el) => el.classList.add("is-visible"));
   }
 
   surfaceBtns.forEach((btn) => {
