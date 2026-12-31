@@ -104,15 +104,27 @@ document.addEventListener("DOMContentLoaded", () => {
 
   updateRangeTrack();
 
-  // 4. Antraštės šešėlis slenkant puslapiu
+  // 4. Antraštės šešėlis ir mobilios apatinės juostos rodymas slenkant puslapiu
   const siteHeader = document.querySelector(".site-header");
-  if (siteHeader) {
-    const syncHeaderScroll = () => {
+  const mobileCtaBar = document.querySelector(".mobile-cta-bar");
+  const inquirySection = document.getElementById("uzklausa");
+
+  const syncScrollUI = () => {
+    if (siteHeader) {
       siteHeader.classList.toggle("is-scrolled", window.scrollY > 12);
-    };
-    window.addEventListener("scroll", syncHeaderScroll, { passive: true });
-    syncHeaderScroll();
-  }
+    }
+    if (mobileCtaBar) {
+      const pastHero = window.scrollY > 460;
+      let inInquiry = false;
+      if (inquirySection) {
+        const rect = inquirySection.getBoundingClientRect();
+        inInquiry = rect.top < window.innerHeight * 0.65 && rect.bottom > 80;
+      }
+      mobileCtaBar.classList.toggle("is-visible", pastHero && !inInquiry);
+    }
+  };
+  window.addEventListener("scroll", syncScrollUI, { passive: true });
+  syncScrollUI();
 
   // 5. Subtilus elementų atsiradimas slenkant
   const revealTargets = document.querySelectorAll(
