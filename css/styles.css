@@ -374,15 +374,25 @@ p {
   display: flex;
 }
 
-.mobile-menu a {
-  padding: 8px 0;
+.mobile-menu a:not(.btn) {
+  padding: 10px 0;
   font-weight: 500;
   color: var(--ink-secondary);
   border-bottom: 1px solid var(--border);
 }
 
-.mobile-menu a:last-of-type {
+.mobile-menu a:not(.btn):last-of-type {
   border-bottom: none;
+}
+
+.mobile-menu a.btn--primary {
+  color: #ffffff;
+  border-bottom: none;
+  padding: 13px 20px;
+}
+
+section[id] {
+  scroll-margin-top: calc(var(--header-height) + 12px);
 }
 
 /* Hero sekcija */
@@ -1353,7 +1363,7 @@ p {
     padding: 12px 20px 22px;
   }
 
-  .mobile-menu a {
+  .mobile-menu a:not(.btn) {
     padding: 12px 0;
     font-size: 1rem;
   }
