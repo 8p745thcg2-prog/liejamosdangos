@@ -116,7 +116,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // 5. Subtilus elementų atsiradimas slenkant
   const revealTargets = document.querySelectorAll(
-    ".reveal, .service-card, .equip-item, .step-card, .package-card, .swatch-item"
+    ".reveal, .service-card, .benefit-card, .compare-card, .equip-item, .step-card, .package-card, .swatch-item"
   );
   if ("IntersectionObserver" in window && revealTargets.length) {
     revealTargets.forEach((el) => el.classList.add("reveal"));
