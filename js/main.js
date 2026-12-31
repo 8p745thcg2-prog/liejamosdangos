@@ -214,8 +214,19 @@ document.addEventListener("DOMContentLoaded", () => {
       const city = (inquiryForm.querySelector("#reqCity")?.value || "").trim();
       const email = (inquiryForm.querySelector("#reqEmail")?.value || "").trim();
 
-      if (!name || !city || !email) {
-        formStatus.textContent = "Užpildykite privalomus laukus: vardą arba įstaigą, miestą ir el. paštą.";
+      const consent = Boolean(inquiryForm.querySelector("#reqConsent")?.checked);
+
+      if (!name || !city || !email || !email.includes("@")) {
+        formStatus.textContent = "Užpildykite privalomus laukus: vardą arba įstaigą, miestą ir teisingą el. paštą.";
+        formStatus.className = "form-status is-visible";
+        formStatus.style.backgroundColor = "#f7eef0";
+        formStatus.style.border = "1px solid #e2c6cb";
+        formStatus.style.color = "#410b16";
+        return;
+      }
+
+      if (!consent) {
+        formStatus.textContent = "Pažymėkite sutikimą dėl duomenų naudojimo pagal privatumo politiką.";
         formStatus.className = "form-status is-visible";
         formStatus.style.backgroundColor = "#f7eef0";
         formStatus.style.border = "1px solid #e2c6cb";

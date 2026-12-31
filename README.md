@@ -2,33 +2,30 @@
 
 Statinė, greita ir mobiliems įrenginiams pritaikyta svetainė (`dev` šaka).
 
+Gyva peržiūra: https://8p745thcg2-prog.github.io/liejamosdangos/
+
 ## Failų struktūra
 
-- `index.html` – pagrindinis puslapis (paslaugos, žaidimų įranga, paprasta skaičiuoklė, ugdymo įstaigoms, paketai, DUK, užklausos forma)
-- `epdm-danga.html` – atskiras puslapis liejamoms EPDM / SBR dangoms ir HIC storių lentelei
-- `zaidimu-iranga.html` – atskiras puslapis vaikų žaidimų aikštelių įrangai
-- `ugdymo-istaigoms.html` – atskiras puslapis darželiams, mokykloms ir seniūnijoms
-- `css/styles.css` – spalvų sistema ir stiliai pagal logotipą
-- `js/main.js` – mobilus meniu, preliminari skaičiuoklė ir užklausos formos logika
-- `assets/` – logotipas (`logo.png`, `logo.jpg`) ir svetainės nuotraukos
+- `index.html` – pagrindinis puslapis (herojus, paslaugos, kuo išsiskiriame, žaidimų įranga, paprasta skaičiuoklė, EPDM spalvų pavyzdžiai, ugdymo įstaigoms, paketai, DUK, užklausos forma)
+- `projekto-parengimas.html` – preliminarios techninės specifikacijos ir biudžeto rengyklė pirkimams
+- `epdm-danga.html` – liejamos EPDM / SBR dangos, HIC storių lentelė ir realių granulių tekstūros
+- `zaidimu-iranga.html` – vaikų žaidimų aikštelių įrangos kategorijos
+- `ugdymo-istaigoms.html` – HN 131:2015 atmintinė ir pagrindo paruošimo gidas
+- `privatumo-politika.html` – BDAR privatumo politika
+- `css/styles.css` ir `css/modern.css` – spalvų sistema ir responsyvūs stiliai
+- `js/main.js` – mobilus meniu, skaičiuoklė, scroll UI ir užklausos forma
+- `js/generator.js` – dokumento ruošinio generatorius
+- `assets/` – logotipas, nuotraukos ir realios EPDM tekstūrų nuotraukos
 
 ## Spalvų paletė (pagal logotipą)
 
 - Miško žalia: `#176639`
 - Bordo: `#5b1120`
 - Grafitinė: `#393e42`
-- Tamsus fonas / tekstas: `#23272a` / `#1c2124`
 
-## Lokali peržiūra
+## Kai nusipirksite domeną
 
-```bash
-python3 -m http.server 8080
-```
-
-Atidarykite naršyklėje `http://localhost:8080`.
-
-## Kitas etapas
-
-- Sukelti tikrus partnerių įkainius į `js/main.js` skaičiuoklę
-- Prijungti domeno vardą ir el. pašto užklausų siuntimą (pvz., Formspree / Resend / serverio API)
-- Perkelti patvirtintą versiją iš `dev` į `main` šaką
+1. Prijungti domeną prie GitHub Pages (`Settings → Pages → Custom domain`).
+2. Pakeisti el. paštą `info@liejamosdangos.lt` į realią veikiančią dėžutę (jei kita).
+3. Prijungti formų siuntimą (pvz., Formspree, Web3Forms arba Google Sheets Apps Script) `js/main.js` ir `js/generator.js` failuose.
+4. Įkelti tikrus partnerių įkainius į skaičiuoklę ir generatorių.

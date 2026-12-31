@@ -273,6 +273,16 @@ document.addEventListener("DOMContentLoaded", () => {
       return;
     }
 
+    const consentEl = document.getElementById("genConsent");
+    if (consentEl && !consentEl.checked) {
+      errorEl.textContent = "Pažymėkite sutikimą dėl duomenų naudojimo pagal privatumo politiką.";
+      errorEl.className = "form-status is-visible";
+      errorEl.style.backgroundColor = "#f7eef0";
+      errorEl.style.border = "1px solid #e2c6cb";
+      errorEl.style.color = "#410b16";
+      return;
+    }
+
     errorEl.className = "form-status";
     errorEl.textContent = "";
 
