@@ -2663,9 +2663,10 @@ body {
   color: var(--ink-muted);
 }
 
-/* Mobilus meniu: fiksuota slenkanti panelė, fonas, X ikona ir akordeonai */
+/* Mobilus meniu: fiksuota antraštė + slenkanti panelė, fonas, X ikona ir akordeonai */
 body.menu-open {
   overflow: hidden;
+  padding-top: var(--header-height, 72px);
 }
 
 .nav-toggle .icon-close {
@@ -2695,16 +2696,30 @@ body.menu-open {
 }
 
 @media (max-width: 1024px) {
-  .mobile-menu {
+  body.menu-open .site-header {
     position: fixed;
-    top: 72px;
+    top: 0;
     left: 0;
     right: 0;
-    z-index: 105;
-    max-height: calc(100dvh - 72px);
+    z-index: 120;
+    background-color: #ffffff;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    box-shadow: 0 2px 12px rgba(20, 26, 29, 0.08);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .mobile-menu {
+    position: fixed;
+    top: var(--header-height, 72px);
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 110;
+    max-height: none;
     overflow-y: auto;
     -webkit-overflow-scrolling: touch;
-    padding: 16px 18px calc(22px + env(safe-area-inset-bottom, 0px));
+    padding: 16px 18px calc(24px + env(safe-area-inset-bottom, 0px));
     background-color: var(--surface);
     border-top: 1px solid var(--border);
     box-shadow: 0 24px 48px rgba(20, 26, 29, 0.22);
